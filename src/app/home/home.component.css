@@ -53,9 +53,8 @@
 }
 .graph {
   border: 1px solid var(--line);
-  border-radius: 9px;
+  border-radius: 14px;
   overflow: hidden;
-  background: var(--surface);
 }
 .term-head {
   display: flex;
@@ -135,8 +134,7 @@
   display: grid;
   grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr);
   border: 1px solid var(--line);
-  background: var(--surface);
-  border-radius: 8px;
+  border-radius: 14px;
   overflow: hidden;
   margin-bottom: 1.5rem;
 }

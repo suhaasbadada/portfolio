@@ -10,7 +10,7 @@
   touch-action: none;
   user-select: none;
   cursor: grab;
-  background: radial-gradient(var(--line) 0.7px, transparent 0.8px) 0 0/17px 17px var(--bg);
+  background: radial-gradient(var(--line) 0.7px, transparent 0.8px) 0 0/17px 17px color-mix(in srgb, var(--bg) 40%, transparent);
 }
 .network:active {
   cursor: grabbing;
