@@ -11,17 +11,17 @@
         queryParamsHandling="merge"
         [state]="{ archiveDetail: true }"
         aria-haspopup="dialog"
-        >{{ project.name }} <span aria-hidden="true">→</span></a
+        >{{ project.name }}</a
       >
     </h2>
     <p>{{ project.summary }}</p>
   </div>
   <div class="row-actions">
-    <a [href]="project.url" [attr.aria-label]="linkLabel(project) + ': ' + project.name"
-      >{{ linkLabel(project) }} ↗</a
-    >
+    <a [href]="project.url" [attr.aria-label]="linkLabel(project) + ': ' + project.name">{{
+      linkLabel(project)
+    }}</a>
     @if (project.source) {
-      <a [href]="project.source" [attr.aria-label]="'Source code: ' + project.name">Source code ↗</a>
+      <a [href]="project.source" [attr.aria-label]="'Source code: ' + project.name">Source code</a>
     }
   </div>
 </article>
