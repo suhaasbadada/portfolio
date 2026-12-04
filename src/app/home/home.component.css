@@ -104,10 +104,10 @@
 }
 .orbit-controls {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) 10ch;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.55rem;
-  padding: 0.4rem 0.65rem;
+  padding: 2px 0.6rem;
   border-bottom: 1px solid var(--line);
   font: 0.76rem var(--mono);
   color: var(--muted);
@@ -118,14 +118,15 @@
   color: var(--text);
   border: 1px solid var(--line);
   border-radius: 5px;
-  padding: 0.4rem;
-  min-height: 36px;
+  padding: 0 0.25rem;
+  min-height: 26px;
   max-width: 100%;
   font: inherit;
   cursor: pointer;
 }
 .orbit-controls .meta {
   margin-left: auto;
+  white-space: nowrap;
 }
 .network svg {
   position: absolute;
@@ -134,6 +135,7 @@
   height: 100%;
 }
 .network line,
+.network polyline,
 .mesh path {
   vector-effect: non-scaling-stroke;
   fill: none;
@@ -146,21 +148,23 @@
   fill: currentColor;
 }
 .mesh path,
-.junction line {
+.mesh line,
+.junction polyline {
   stroke-width: 0.85;
 }
 .junction.occupied {
   opacity: 0.82;
   animation: mesh-pulse 5s ease-in-out infinite alternate;
 }
-.junction.occupied line {
-  stroke-width: 1.5;
+.junction.occupied polyline {
+  stroke-width: 1.7;
+  stroke-linejoin: round;
 }
 .junction.hot {
   opacity: 1;
   animation: none;
 }
-.junction.hot line {
+.junction.hot polyline {
   stroke-width: 2;
 }
 .paused .junction {
@@ -232,7 +236,7 @@
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.5rem;
-  padding: 3px 8px;
+  padding: 1px 6px;
   border-top: 1px solid var(--line);
 }
 .graph-pager {
@@ -240,12 +244,13 @@
   gap: 4px;
 }
 .graph-pager button {
-  border: 1px solid var(--line);
-  border-radius: 5px;
+  border: 0;
+  border-radius: 4px;
   color: var(--primary);
-  min-width: 42px;
-  height: 42px;
-  font-size: 1.15rem;
+  min-width: 30px;
+  height: 26px;
+  padding: 0;
+  font-size: 0.95rem;
 }
 .graph-pager button:hover:not(:disabled) {
   background: var(--tint);
