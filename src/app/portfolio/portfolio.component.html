@@ -1,28 +1,66 @@
 <section class="shell archive">
-  <div class="page-intro">
+  <header class="page-intro">
     <p class="eyebrow">Work / 2020–2026</p>
-    <h1>Project archive<span>.</span></h1>
+    <h1>Project map</h1>
     <p class="lede">
-      From a shop database to on-device dictation. Browse by discipline or open a project for its stack,
-      screens and links.
+      Follow a branch to explore what I built. Select a project for its story, screenshots and links.
     </p>
+  </header>
+  <div class="toolbar">
+    <div class="switch" role="group" aria-label="Group projects">
+      <button type="button" [attr.aria-pressed]="grouping() === 'year'" (click)="regroup('year')">
+        By year</button
+      ><button type="button" [attr.aria-pressed]="grouping() === 'category'" (click)="regroup('category')">
+        By category
+      </button>
+    </div>
+    <label class="filter"
+      >Filter
+      <select #filterChoice (change)="filter(filterChoice.value)">
+        @for (f of filters; track f) {
+          <option [value]="f" [selected]="category() === f">{{ f === 'All' ? 'All disciplines' : f }}</option>
+        }
+      </select></label
+    >
   </div>
-  <div class="filters" aria-label="Filter projects by discipline" role="group">
-    @for (f of filters; track f) {
-      <a
-        routerLink="/portfolio"
-        [queryParams]="{ category: f === 'All' ? null : f }"
-        [attr.aria-current]="f === category() ? 'true' : null"
-        >{{ f }}</a
-      >
-    }
+  <div class="map">
+    <p class="root" id="archive-count" role="status" tabindex="-1">
+      <span aria-hidden="true">⌘</span> {{ list().length }} projects <small>/ by {{ grouping() }}</small>
+    </p>
+    <div class="branches">
+      @for (g of groups(); track grouping() + g.label) {
+        <div class="branch">
+          <details open>
+            <summary>
+              <span class="chevron" aria-hidden="true">▸</span>{{ g.label }}
+              <small [attr.aria-label]="g.items.length + ' projects'">{{ g.items.length }}</small>
+            </summary>
+            <ul>
+              @for (p of g.items; track p.slug) {
+                <li>
+                  <a
+                    class="project-node"
+                    [id]="'open-' + p.slug"
+                    routerLink="/portfolio"
+                    [queryParams]="{ project: p.slug }"
+                    queryParamsHandling="merge"
+                    [state]="{ archiveDetail: true }"
+                    aria-haspopup="dialog"
+                    [attr.data-category]="p.category"
+                    ><span class="pin" aria-hidden="true"></span
+                    ><span class="label"
+                      ><strong>{{ p.name }}</strong
+                      ><small>{{ grouping() === 'year' ? p.category : p.year }}</small></span
+                    ><span class="arrow" aria-hidden="true">→</span></a
+                  >
+                </li>
+              }
+            </ul>
+          </details>
+        </div>
+      }
+    </div>
   </div>
-  <p id="archive-count" class="meta count" role="status" tabindex="-1">
-    Showing {{ list().length }} of {{ total }} projects <span>Newest first ↓</span>
-  </p>
-  @for (p of list(); track p.slug; let i = $index) {
-    <app-project-card [project]="p" [number]="i + 1"></app-project-card>
-  }
 </section>
 @if (detail(); as p) {
   <app-project-modal [project]="p" (dismiss)="close()"></app-project-modal>
