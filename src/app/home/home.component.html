@@ -110,10 +110,10 @@
         <p class="graph-caption" [title]="caption">{{ caption }}</p>
         <div class="graph-pager" role="group" aria-label="Browse project nodes">
           <button type="button" aria-label="Previous projects" (click)="turn(-1)" [disabled]="pages() === 1">
-            Prev
+            ←
           </button>
           <button type="button" aria-label="Next projects" (click)="turn(1)" [disabled]="pages() === 1">
-            Next
+            →
           </button>
         </div>
       </div>
