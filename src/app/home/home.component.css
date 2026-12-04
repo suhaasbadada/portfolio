@@ -299,6 +299,23 @@
   align-self: center;
   max-width: 51ch;
 }
+.wake-example {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 0.35rem;
+  padding: clamp(20px, 3vw, 42px);
+  background: var(--tint);
+}
+.wake-example strong {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 550;
+}
+.wake-example code,
+.wake-example span {
+  font: 0.92rem/1.5 var(--mono);
+  color: var(--primary);
+}
 .release h3 {
   display: flex;
   align-items: center;

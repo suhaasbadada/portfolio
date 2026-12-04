@@ -20,9 +20,9 @@ describe('Project map navigation', () => {
     const yearProjects = nodes()
       .map((a) => a.id)
       .sort();
-    expect(yearProjects.length).toBe(18);
+    expect(yearProjects.length).toBe(19);
     expect(page.querySelector('summary')?.textContent).toContain('2026');
-    expect(page.querySelector('details')?.querySelectorAll('li').length).toBe(4);
+    expect(page.querySelector('details')?.querySelectorAll('li').length).toBe(5);
     const component = harness.routeDebugElement!.componentInstance as PortfolioComponent;
     await component.regroup('category');
     harness.detectChanges();

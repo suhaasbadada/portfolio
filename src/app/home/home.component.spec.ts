@@ -35,7 +35,7 @@ describe('Homepage project graph', () => {
         harness.detectChanges();
       }
     }
-    expect(seen.size).toBe(18);
+    expect(seen.size).toBe(19);
     const open = nextNavigation();
     home.querySelector<HTMLAnchorElement>('#open-shop-management-system')!.click();
     await open;
