@@ -47,8 +47,8 @@
           >
           @if (project.pictures.length > 1) {
             <div>
-              <button aria-label="Previous image" (click)="step(-1)">Prev</button
-              ><button aria-label="Next image" (click)="step(1)">Next</button>
+              <button type="button" aria-label="Previous image" (click)="step(-1)">←</button
+              ><button type="button" aria-label="Next image" (click)="step(1)">→</button>
             </div>
           }
         </figcaption>
