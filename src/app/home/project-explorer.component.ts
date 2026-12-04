@@ -13,10 +13,7 @@ import { Category, Project } from '../_models/Project';
 
 type Point = { x: number; y: number };
 type Camera = Point & { zoom: number };
-const columns: Category[][] = [
-  ['Applied AI', 'Developer tools'],
-  ['Data & research', 'Web apps'],
-];
+const order: Category[] = ['Data & research', 'Applied AI', 'Developer tools', 'Web apps'];
 const colors: Record<Category, string> = {
   'Applied AI': 'var(--accent)',
   'Developer tools': 'var(--primary)',
@@ -24,31 +21,36 @@ const colors: Record<Category, string> = {
   'Web apps': 'var(--primary)',
 };
 
-function layout(projects: Project[]) {
-  const sides = columns.map((cats) =>
-    cats
-      .map((category) => ({ category, items: projects.filter((p) => p.category === category) }))
-      .filter((g) => g.items.length),
-  );
-  const sideHeight = (side: (typeof sides)[number]) =>
-    side.reduce((sum, g) => sum + 30 + g.items.length * 34, 0);
-  const height = Math.max(130, ...sides.map(sideHeight)) + 16;
-  const groups = sides.flatMap((side, i) => {
-    let top = (height - sideHeight(side)) / 2;
-    return side.map(({ category, items }) => {
-      const y = top + 15,
-        x = i === 0 ? 12 : 412,
-        spine = i === 0 ? 259 : 389,
-        end = i === 0 ? 236 : 412;
-      const nodes = items.map((p, j) => ({ p, x, y: y + 25 + j * 34 }));
-      const mid = (nodes[0].y + nodes[nodes.length - 1].y) / 2;
-      top += 30 + items.length * 34;
-      return { category, color: colors[category], x, y, spine, end, mid, nodes };
-    });
+function layout(projects: Project[], overview: boolean) {
+  const entries = overview
+    ? order
+        .map((category) => ({
+          key: category,
+          label: category,
+          category,
+          count: projects.filter((p) => p.category === category).length,
+        }))
+        .filter((g) => g.count)
+    : projects.map((p) => ({ key: p.slug, label: p.name, category: p.category, count: 0 }));
+  const nodes = entries.map((e, i) => {
+    const side = i % 2 === 0 ? -1 : 1,
+      rows = Math.ceil((entries.length - (i % 2)) / 2);
+    const t =
+      rows === 1 ? (entries.length === 1 ? -0.62 : side * 0.37) : (2 * Math.floor(i / 2)) / (rows - 1) - 1;
+    const w = Math.max(84, Math.min(263, e.label.length * 8.7 + (overview ? 54 : 27)));
+    const x = Math.max(w / 2 + 8, Math.min(648 - w / 2 - 8, 324 + side * (209 - 48 * t * t)));
+    const y = 168 + t * (entries.length <= 4 ? 83 : 124) + (side === 1 ? 5 : -5);
+    const vx = 324 + (x - 324) * 0.55 + side * t * 14,
+      vy = 168 + (y - 168) * 0.7 - side * 8;
+    // The gray cross-links and colored route meet at the same actual junction.
+    const route = `M324 168 Q${324 + side * 39} ${168 + (y - 168) * 0.15}, ${vx} ${vy} T${x} ${y}`;
+    return { ...e, x, y, w, vx, vy, route, color: colors[e.category] };
   });
-  const left = sides[0].length ? 0 : 278,
-    right = sides[1].length ? 648 : 370;
-  return { height, groups, left, width: right - left };
+  const around = [...nodes].sort(
+    (a, b) => Math.atan2(a.vy - 168, a.vx - 324) - Math.atan2(b.vy - 168, b.vx - 324),
+  );
+  const mesh = around.length > 2 ? 'M' + around.map((n) => `${n.vx} ${n.vy}`).join(' L') + ' Z' : '';
+  return { height: 336, width: 648, left: 0, nodes, mesh, overview };
 }
 
 @Component({
@@ -60,8 +62,9 @@ function layout(projects: Project[]) {
 })
 export class ProjectExplorerComponent implements OnChanges, OnDestroy {
   @Input({ required: true }) projects: Project[] = [];
+  @Input() branch = 'all';
   @ViewChild('plot', { static: true }) plot!: ElementRef<SVGSVGElement>;
-  graph = layout([]);
+  graph = layout([], true);
   private readonly position = signal<Camera>({ x: 324, y: 80, zoom: 1 });
   get camera(): Camera {
     return this.position();
@@ -104,7 +107,7 @@ export class ProjectExplorerComponent implements OnChanges, OnDestroy {
     });
   }
   ngOnChanges() {
-    this.graph = layout(this.projects);
+    this.graph = layout(this.projects, this.branch === 'all');
     this.fit(false);
   }
   ngOnDestroy() {

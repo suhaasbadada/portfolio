@@ -11,7 +11,6 @@ import {
   inject,
 } from '@angular/core';
 import { Project } from '../_models/Project';
-import { linkLabel } from '../projects';
 @Component({
   selector: 'app-project-modal',
   standalone: false,
@@ -23,7 +22,6 @@ export class ProjectModalComponent implements OnDestroy {
   @Output() dismiss = new EventEmitter<void>();
   @ViewChild('dialog') dialog!: ElementRef<HTMLDialogElement>;
   private readonly doc = inject(DOCUMENT);
-  readonly linkLabel = linkLabel;
   index = 0;
   constructor() {
     afterNextRender(() => {

@@ -50,8 +50,8 @@ h2 {
   outline: 0;
 }
 .detail-link:focus-visible::after {
-  outline: 3px solid var(--primary);
-  outline-offset: 2px;
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
 }
 p {
   color: var(--muted);

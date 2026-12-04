@@ -9,6 +9,7 @@ import { ProjectExplorerComponent } from './home/project-explorer.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ProjectCardComponent } from './project-card/project-card.component';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { ProjectTitleComponent } from './project-title.component';
 import { ContactComponent } from './contact/contact.component';
 import { SocialLinksComponent } from './social-links.component';
 
@@ -23,6 +24,7 @@ import { SocialLinksComponent } from './social-links.component';
     ContactComponent,
   ],
   imports: [
+    ProjectTitleComponent,
     BrowserModule,
     AppRoutingModule,
     ReactiveFormsModule,
