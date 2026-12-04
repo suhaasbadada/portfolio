@@ -102,6 +102,41 @@
   background-image: radial-gradient(var(--line) 0.7px, transparent 0.8px);
   background-size: 17px 17px;
 }
+.orbit-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 0.65rem;
+  border-bottom: 1px solid var(--line);
+  font: 0.76rem var(--mono);
+  color: var(--muted);
+  flex-wrap: wrap;
+}
+.orbit-controls select {
+  background: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  padding: 0.4rem;
+  min-height: 36px;
+  max-width: 100%;
+  font: inherit;
+  cursor: pointer;
+}
+.orbit-controls .meta {
+  margin-left: auto;
+}
+.network.dense {
+  height: calc(var(--rows) * 76px + 16px);
+}
+.network.dense .hub {
+  width: clamp(42px, 7vw, 62px);
+  height: auto;
+  aspect-ratio: 1;
+}
+.network.dense .node {
+  max-width: 36%;
+}
 .network svg {
   position: absolute;
   inset: 0;
@@ -186,9 +221,13 @@
   gap: 6px;
   font-size: clamp(0.68rem, 1vw, 0.83rem);
   padding: 7px 10px;
-  white-space: nowrap;
+  max-width: 44%;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  text-align: center;
 }
 .node::before {
+  flex: none;
   content: '';
   width: 6px;
   height: 6px;
