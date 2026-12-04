@@ -1,0 +1,36 @@
+.archive {
+  padding-bottom: 4rem;
+}
+.page-intro h1 span {
+  color: var(--primary);
+}
+.filters {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  border-block: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.filters a {
+  display: flex;
+  align-items: center;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  min-height: 40px;
+  padding: 0.45rem 0.9rem;
+  font-size: 0.86rem;
+}
+.filters a:hover,
+.filters a[aria-current] {
+  background: var(--tint);
+  color: var(--primary);
+  border-color: var(--primary);
+  text-decoration: none;
+}
+.count {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.6rem 0 0.8rem;
+}

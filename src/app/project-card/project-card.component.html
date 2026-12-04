@@ -1,19 +1,35 @@
-<div class="card shadow project-card text-center" (click)="OpenProjectModal()">
-    <div class="card-body project-card-body">
-        <p class="card-title project-card-title">
-            <a [href]="project.url" target="_blank" rel="noopener noreferrer" class="project-title-link" (click)="$event.stopPropagation()">
-                <i>{{getProjectNameWithoutCrown(project.name)}}</i>
-            </a>
-            <span class="crown-emoji" *ngIf="hasCrown(project.name)">👑</span>
-        </p>
-        <p class="card-text project-card-text">{{project.summary}}.</p>
-    </div>
-    <div class="card-footer project-card-footer">
-        <div class="d-flex flex-wrap justify-content-center">
-            <div *ngFor="let tag of project.tags">
-                <div class="tag me-2 mb-1">{{tag}}</div>
-            </div>
-        </div>
-    </div>
-    <div class="year project-card-year">{{project.year}}</div>
-</div>
+<article>
+  <div class="index meta" aria-hidden="true">{{ number.toString().padStart(2, '0') }}</div>
+  <div>
+    <div class="meta">{{ project.year }} <span>/</span> {{ project.category }}</div>
+    <h2>
+      <a
+        [id]="'open-' + project.slug"
+        routerLink="/portfolio"
+        [queryParams]="{ project: project.slug }"
+        queryParamsHandling="merge"
+        [state]="{ archiveDetail: true }"
+        aria-haspopup="dialog"
+        >{{ project.name }}</a
+      >
+    </h2>
+    <p>{{ project.summary }}</p>
+  </div>
+  <div class="row-actions">
+    <a
+      class="action"
+      routerLink="/portfolio"
+      [queryParams]="{ project: project.slug }"
+      queryParamsHandling="merge"
+      [state]="{ archiveDetail: true }"
+      aria-haspopup="dialog"
+      [attr.aria-label]="'Details: ' + project.name"
+      >Details →</a
+    ><a [href]="project.url" [attr.aria-label]="linkLabel(project) + ': ' + project.name"
+       >{{ linkLabel(project) }} ↗</a
+     >
+    @if (project.source) {
+      <a [href]="project.source" [attr.aria-label]="'Source code: ' + project.name">Source code ↗</a>
+    }
+  </div>
+</article>

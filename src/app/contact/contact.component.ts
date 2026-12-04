@@ -1,64 +1,49 @@
-import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { Component, ElementRef, inject } from '@angular/core';
+import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
   selector: 'app-contact',
   standalone: false,
-  
   templateUrl: './contact.component.html',
-  styleUrl: './contact.component.css'
+  styleUrl: './contact.component.css',
 })
 export class ContactComponent {
-  contactForm: FormGroup;
-  submitted = false;
-  isSubmitting = false;
-
-  constructor(private fb: FormBuilder) {
-    this.contactForm = this.fb.group({
-      name: ['',Validators.required],
-      email: ['', [Validators.required, Validators.email]],
-      message: ['', Validators.required]
-    });
+  private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly fb = inject(FormBuilder);
+  readonly form = this.fb.nonNullable.group({
+    name: ['', [Validators.required, Validators.pattern(/\S/)]],
+    email: ['', [Validators.required, Validators.email]],
+    message: ['', [Validators.required, Validators.pattern(/\S/)]],
+  });
+  state: 'idle' | 'sending' | 'success' | 'error' = 'idle';
+  error(key: 'name' | 'email' | 'message'): boolean {
+    const field = this.form.controls[key];
+    return field.touched && field.invalid;
   }
-
-  async onSubmit() {
-    this.submitted = true;
-  
-    if (this.contactForm.valid) {
-      this.isSubmitting = true;
-  
-      try {
-        // Get the name and message values
-        const name = this.contactForm.value.name;
-        let message = this.contactForm.value.message;
-  
-        // Append the name to the message
-        message = `Name: ${name}\n\nMessage:\n${message}`;
-  
-        // Send the modified message along with the email
-        const response = await fetch('https://formspree.io/f/mnnnkvjn', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json'
-          },
-          body: JSON.stringify({
-            email: this.contactForm.value.email,
-            message: message
-          })
-        });
-  
-        if (response.ok) {
-          alert('Message sent successfully!');
-          this.contactForm.reset();
-          this.submitted = false;
-        } else {
-          throw new Error('Failed to send message');
-        }
-      } catch (error) {
-        alert('Failed to send message. Please try again later.');
-      } finally {
-        this.isSubmitting = false;
-      }
+  async submit(): Promise<void> {
+    if (this.state === 'sending') return;
+    this.state = 'idle';
+    if (this.form.invalid) {
+      this.form.markAllAsTouched();
+      this.host.nativeElement.querySelector<HTMLElement>('input.ng-invalid,textarea.ng-invalid')?.focus();
+      return;
     }
-  }  
+    const { name, email, message } = this.form.getRawValue();
+    this.state = 'sending';
+    try {
+      const response = await fetch('https://formspree.io/f/mnnnkvjn', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          email: email.trim(),
+          message: `Name: ${name.trim()}\n\nMessage:\n${message.trim()}`,
+        }),
+      });
+      if (!response.ok) throw new Error('Message not accepted');
+      this.form.reset();
+      this.state = 'success';
+    } catch {
+      this.state = 'error';
+    }
+  }
 }

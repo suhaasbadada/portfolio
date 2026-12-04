@@ -1,36 +1,63 @@
-<div class="modal-header modal-surface">
-    <h2 class="modal-title-text">
-        <p *ngIf="project.url; else projectInProgress" class="modal-title-accent">
-            {{project.name}}
-        </p>        
-        <ng-template #projectInProgress>{{project.name}} - Project in Progress</ng-template>
-    </h2>
-    <button class="custom-close-btn" type="button" aria-label="Close project details" (click)="bsModalRef.hide()">&times;</button>
-</div>
-
-<div class="modal-body">
-    <carousel>
-        <div *ngFor="let media of project.pictures">
-            <slide>
-                <!-- Check if file is video by extension -->
-                <div *ngIf="isVideo(media); else imageTemplate">
-                    <video controls style="display: block; width: 100%; max-height: 400px;">
-                        <source src="{{media}}" type="video/mp4">
-                        Your browser does not support the video tag.
-                    </video>
-                </div>
-                <ng-template #imageTemplate>
-                    <img src="{{media}}" alt="slide" style="display: block; width: 100%;">
-                </ng-template>
-            </slide>
-        </div>
-    </carousel>
-    
-    <hr class="accent-hr">
-    <div class="d-flex flex-wrap">
-        <!-- Fixed: loop over project.tags instead of project.pictures -->
-        <div *ngFor="let tag of project.tags">
-            <div class="tag me-2 mb-1">{{tag}}</div>
-        </div>
+<dialog
+  #dialog
+  aria-labelledby="detail-title"
+  (cancel)="$event.preventDefault(); dismiss.emit()"
+  (click)="$event.target === dialog && dismiss.emit()"
+>
+  <div class="detail">
+    <div class="top">
+      <p class="eyebrow">{{ project.year }} / {{ project.category }}</p>
+      <button autofocus class="close-btn" aria-label="Close project details" (click)="dismiss.emit()">
+        ×
+      </button>
     </div>
-</div>
+    <h2 id="detail-title">{{ project.name }}</h2>
+    <p class="summary">{{ project.summary }}</p>
+    @if (project.note) {
+      <p class="note">{{ project.note }}</p>
+    }
+    @if (project.pictures.length) {
+      <figure aria-label="Project gallery">
+        <div class="media">
+          @if (project.pictures[index].endsWith('.mp4')) {
+            <video
+              controls
+              playsinline
+              preload="metadata"
+              [src]="project.pictures[index]"
+              [attr.aria-label]="project.name + ' demonstration'"
+            ></video>
+          } @else {
+            <img
+              [src]="project.pictures[index]"
+              [alt]="project.captions?.[index] ?? project.name + ' screenshot ' + (index + 1)"
+            />
+          }
+        </div>
+        <figcaption>
+          <span aria-live="polite"
+            >{{ index + 1 }} / {{ project.pictures.length }} ·
+            {{ project.captions?.[index] ?? project.name }}</span
+          >
+          @if (project.pictures.length > 1) {
+            <div>
+              <button aria-label="Previous image" (click)="step(-1)">←</button
+              ><button aria-label="Next image" (click)="step(1)">→</button>
+            </div>
+          }
+        </figcaption>
+      </figure>
+    }
+    <div class="tag-list" aria-label="Technologies">
+      @for (t of project.tags; track t) {
+        <span>{{ t }}</span>
+      }
+    </div>
+    <div class="links">
+      <a class="action primary" [href]="project.url">{{ linkLabel(project) }} ↗</a>
+      @if (project.source) {
+        <a class="action" [href]="project.source">Source code ↗</a>
+      }
+    </div>
+  </div>
+</dialog>

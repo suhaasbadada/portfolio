@@ -1,79 +1,101 @@
-<section class="home-hero">
-  <div class="hero-inner">
-    <div class="hero-left">
-      <img src="assets/mp.jpg" alt="Suhaas Rao Badada" class="hero-avatar">
-
-      <div class="contact-below-photo">
-        <div class="cta-buttons">
-          <a class="btn-cta" routerLink="/contact">Get in Touch →</a>
-          <a class="btn-cta btn-cta-outline" href="assets/Suhaas_Badada_Resume.pdf" download="Suhaas_Badada_Resume.pdf">↓ Resume</a>
-        </div>
-        <div class="hero-socials">
-          <a href="https://www.linkedin.com/in/suhaasbadada" target="_blank" class="icon-circle"><img src="assets/linkedin-logo.png" alt="LinkedIn"></a>
-          <a href="https://github.com/suhaasbadada" target="_blank" class="icon-circle"><img src="assets/github-logo.png" alt="GitHub"></a>
-          <a href="https://calendly.com/suhaasbadada-dev/30min" target="_blank" class="icon-circle"><img src="assets/calendly.svg" alt="Calendly" class="calendly-icon"></a>
-          <a href="https://www.instagram.com/suhaasbadada" target="_blank" class="icon-circle"><img src="assets/instagram-logo.png" alt="Instagram"></a>
-        </div>
+<div class="shell">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero-copy">
+      <p class="eyebrow">Software engineering portfolio</p>
+      <h1 id="hero-title">Suhaas Rao<br />Badada<span>.</span></h1>
+      <p class="role">Founding Software Engineer at <strong>Luhono</strong></p>
+      <p class="ownership">
+        I took an AI companion platform from zero to its first live chat, building checkout, provisioning and
+        onboarding along the way.
+      </p>
+      <div class="actions">
+        <a class="action primary" [routerLink]="[]" fragment="selected-work"
+          >View selected work <span aria-hidden="true">↓</span></a
+        ><a class="action" routerLink="/resume">My résumé <span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <div class="hero-right">
-      <div class="hero-title">
-        <p class="intro-small">Hello there! I'm</p>
-        <h1 class="hero-name">Suhaas Rao Badada</h1>
+    <figure class="terminal">
+      <div class="term-top">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/profile</span
+        ><span aria-hidden="true">⌁</span>
       </div>
-      
-      <!-- Terminal-style container -->
-      <div class="terminal-container">
-        <div class="terminal-header">
-          <div class="terminal-buttons">
-            <span class="terminal-btn close"></span>
-            <span class="terminal-btn minimize"></span>
-            <span class="terminal-btn maximize"></span>
-          </div>
-          <div class="terminal-title">bash — suhaas&#64;portfolio</div>
-        </div>
-        <div class="terminal-body">
-          <div class="terminal-line">
-            <span class="terminal-prompt">suhaas&#64;portfolio:~$</span>
-            <span class="terminal-command">cat about_me.txt</span>
-          </div>
-         <div class="terminal-output">
-          <p>> <span class="terminal-text">IUB MSCS</span> - <span class="terminal-success">3.9 GPA</span><span class="terminal-text"> | VIT Vellore CS - <span class="terminal-success">8.7 GPA</span></span></p>
-          <p>> Automating clinical data extraction at <span class="terminal-accent">IU School of Medicine</span></p>
-          <p>> Researching <span class="terminal-highlight">Unlearning in LLMs</span> under Prof. Haixu Tang</p>
-          <p>
-            &gt; Built 
-            <a href="https://toxwatch.oneill.indiana.edu/" target="_blank"
-              style="color: #4ea1ff; text-decoration: underline; background-color: rgba(78, 161, 255, 0.1); padding: 2px 4px; border-radius: 3px;">
-              <span class="terminal-success" style="color: inherit;">
-                Indiana Toxicity Watch
-              </span>
-            </a>
-          </p>
-          <p>
-            &gt; <span class="terminal-text" style="color: #c75b5b;">Associate Instructor</span> for Computer Networks & Biomedical DS
-          </p>
-          <p>> <span class="terminal-gold">4x Hackathon Winner</span> (MLH Hoya Hacks, Luddy Hackathon)</p>
-          <p>
-            &gt; Building a comprehensive
-            <a href="https://unlearning-experiments.streamlit.app" target="_blank"
-              style="color: #4ea1ff; text-decoration: underline; background-color: rgba(78, 161, 255, 0.1); padding: 2px 4px; border-radius: 3px;">
-              <span class="terminal-success" style="color: inherit;">
-                LLM unlearning framework
-              </span>
-            </a>
-          </p>
-
-        </div>
-          <div class="terminal-line">
-            <span class="terminal-prompt">suhaas&#64;portfolio:~$</span>
-            <span class="terminal-cursor"></span>
-          </div>
-        </div>
+      <div class="portrait">
+        <img
+          src="assets/previews/portrait.webp"
+          alt="Portrait of Suhaas Rao Badada"
+          width="744"
+          height="900"
+          fetchpriority="high"
+        /><span class="reg r1" aria-hidden="true">+</span><span class="reg r2" aria-hidden="true">+</span
+        ><span class="photo-id" aria-hidden="true">FIG. 01 / SRB</span>
       </div>
+      <figcaption>
+        <span aria-hidden="true">❯</span> whoami <b>suhaas<span class="cursor" aria-hidden="true"></span></b>
+      </figcaption>
+    </figure>
+  </section>
+  <section id="selected-work" class="selected" tabindex="-1" aria-labelledby="work-heading">
+    <div class="section-head">
+      <div>
+        <p class="eyebrow">Project index / 01–03</p>
+        <h2 id="work-heading">Selected work</h2>
+      </div>
+      <a routerLink="/portfolio" class="link-arrow"
+        >All {{ count }} projects <span aria-hidden="true">→</span></a
+      >
     </div>
-  </div>
-</section>
-<footer class="home-footer">
-  <div class="copyright">© 2026 Suhaas Rao Badada. All Rights Reserved.</div>
-</footer>
+    <a class="release" routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }"
+      ><img src="assets/previews/handsfree-icon.webp" width="46" height="46" alt="" /><span
+        ><small>Latest release / macOS</small><strong>HandsFree</strong>
+        <span class="release-desc">· On-device dictation for Mac</span></span
+      ><b aria-hidden="true">→</b></a
+    >
+    <div class="work-grid">
+      @for (p of work; track p.slug; let i = $index) {
+        <article class="feature">
+          <div class="cover" [attr.data-tone]="i">
+            <div class="cover-label">
+              <span>FIG. 0{{ i + 1 }}</span
+              ><span>{{ p.year }}</span>
+            </div>
+            <img
+              [src]="'assets/previews/' + p.slug + '.webp'"
+              [alt]="
+                p.slug === 'indiana-toxicity-watch'
+                  ? 'Indiana county incident map'
+                  : p.slug === 'strike3'
+                    ? 'Adaptive Huffman coding tree'
+                    : 'Campus printer finder map'
+              "
+              width="800"
+              height="450"
+              loading="lazy"
+            />
+          </div>
+          <div class="feature-body">
+            <p class="meta">{{ p.category }}</p>
+            <h3>
+              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">{{ p.name }}</a>
+            </h3>
+            <p>{{ p.summary }}</p>
+            <div class="feature-links">
+              <a
+                routerLink="/portfolio"
+                [queryParams]="{ project: p.slug }"
+                [attr.aria-label]="'Project details: ' + p.name"
+                >Project details →</a
+              ><a [href]="p.url" [attr.aria-label]="'Visit ' + p.name">Visit site ↗</a>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+  <section class="next">
+    <div>
+      <p class="eyebrow">Contact</p>
+      <h2>Have a project in mind?</h2>
+    </div>
+    <a class="action" routerLink="/contact">Get in touch <span aria-hidden="true">→</span></a>
+  </section>
+</div>

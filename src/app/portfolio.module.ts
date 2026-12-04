@@ -1,0 +1,27 @@
+import { NgModule } from '@angular/core';
+import { BrowserModule, provideClientHydration, withEventReplay } from '@angular/platform-browser';
+import { ReactiveFormsModule } from '@angular/forms';
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import { NavComponent } from './nav/nav.component';
+import { HomeComponent } from './home/home.component';
+import { PortfolioComponent } from './portfolio/portfolio.component';
+import { ProjectCardComponent } from './project-card/project-card.component';
+import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { ContactComponent } from './contact/contact.component';
+
+@NgModule({
+  declarations: [
+    AppComponent,
+    NavComponent,
+    HomeComponent,
+    PortfolioComponent,
+    ProjectCardComponent,
+    ProjectModalComponent,
+    ContactComponent,
+  ],
+  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
+  providers: [provideClientHydration(withEventReplay())],
+  bootstrap: [AppComponent],
+})
+export class PortfolioModule {}
