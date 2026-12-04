@@ -1,12 +1,11 @@
 <header class="shell bar">
-    <a class="brand frosted" routerLink="/home" aria-label="Suhaas Badada, home">
+    <a class="brand" routerLink="/home" [attr.aria-label]="name + ', home'">
       <span class="terminal-mark" aria-hidden="true">sb_</span>
-      <span class="name-slot" aria-hidden="true"><span class="typed-name">Suhaas Badada</span></span>
+      <span class="name-slot" aria-hidden="true" [attr.data-name]="name"><span class="typed-name">{{ visibleName().slice(0, surnameStart) }}<span class="surname">{{ visibleName().slice(surnameStart) }}</span></span></span>
     </a>
     <nav aria-label="Main navigation">
       @for (p of pages; track p.path) {
         <a
-          class="frosted"
           [routerLink]="p.path"
           routerLinkActive="active"
           #active="routerLinkActive"
@@ -18,7 +17,7 @@
     </nav>
     <div class="utilities">
       <button
-        class="commands frosted"
+        class="commands"
         type="button"
         (click)="open()"
         aria-label="Open command palette"
@@ -27,7 +26,7 @@
       >
         <span aria-hidden="true">&gt;_</span><kbd>⌘ K</kbd></button
       ><button
-        class="mode frosted"
+        class="mode"
         type="button"
         (click)="theme.toggle()"
         aria-label="Toggle light or dark theme"

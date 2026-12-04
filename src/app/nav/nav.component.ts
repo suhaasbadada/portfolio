@@ -1,5 +1,5 @@
 import { DOCUMENT } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild, inject } from '@angular/core';
+import { Component, DestroyRef, ElementRef, HostListener, ViewChild, afterNextRender, inject, signal } from '@angular/core';
 import { Router } from '@angular/router';
 import { ThemeService } from '../services/theme.service';
 import { projects } from '../projects';
@@ -20,6 +20,39 @@ export class NavComponent {
   readonly router = inject(Router);
   readonly theme = inject(ThemeService);
   private readonly doc = inject(DOCUMENT);
+  readonly name = 'Suhaas Badada';
+  readonly surnameStart = this.name.indexOf(' ') + 1;
+  readonly visibleName = signal(this.name);
+  constructor() {
+    const destroy = inject(DestroyRef);
+    afterNextRender(() => {
+      const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let timer: number | undefined;
+      const restart = () => {
+        window.clearTimeout(timer);
+        this.visibleName.set(this.name);
+        if (motion.matches || this.doc.hidden) return;
+        let count = this.name.length, direction = -1;
+        const step = () => {
+          count += direction;
+          this.visibleName.set(this.name.slice(0, count));
+          if (count === 0) direction = 1;
+          if (count === this.name.length) direction = -1;
+          const delay = !count ? 350 : count === this.name.length ? 2400 : direction > 0 ? 110 : 65;
+          timer = window.setTimeout(step, delay);
+        };
+        timer = window.setTimeout(step, 950);
+      };
+      restart();
+      motion.addEventListener('change', restart);
+      this.doc.addEventListener('visibilitychange', restart);
+      destroy.onDestroy(() => {
+        window.clearTimeout(timer);
+        motion.removeEventListener('change', restart);
+        this.doc.removeEventListener('visibilitychange', restart);
+      });
+    });
+  }
   @ViewChild('palette') palette!: ElementRef<HTMLDialogElement>;
   @ViewChild('search') input!: ElementRef<HTMLInputElement>;
   readonly pages = [
