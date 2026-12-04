@@ -5,7 +5,7 @@
     <p class="lede">Have a project, a role or a question about something I built? Send me a note.</p>
   </div>
   <div class="contact-grid">
-    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <form [formGroup]="form" (ngSubmit)="submit()" (input)="startNewDraft()" novalidate>
       <h2>Send a message</h2>
       <div class="pair">
         <div>
@@ -57,10 +57,15 @@
       @if (error('message')) {
         <small id="message-error">Write a message before sending.</small>
       }
-      <button class="action primary" type="submit" [disabled]="state === 'sending'">
-        {{ state === 'sending' ? 'Sending…' : 'Send message →' }}
+      <button class="action primary" type="submit" [disabled]="state === 'sending' || state === 'success'">
+        {{ state === 'success' ? '✓ Sent' : state === 'sending' ? 'Sending…' : 'Send message →' }}
       </button>
-      <p role="status" aria-live="polite" [class.error]="state === 'error'">
+      <p
+        role="status"
+        aria-live="polite"
+        [class.sr-only]="state !== 'error'"
+        [class.error]="state === 'error'"
+      >
         @switch (state) {
           @case ('sending') {
             Sending your message…
