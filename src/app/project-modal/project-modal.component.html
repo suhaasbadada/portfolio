@@ -7,9 +7,13 @@
   <div class="detail">
     <div class="top">
       <p class="eyebrow">{{ project.year }} / {{ project.category }}</p>
-      <button autofocus class="close-btn" aria-label="Close project details" (click)="dismiss.emit()">
-        ×
-      </button>
+      <button
+        autofocus
+        type="button"
+        class="close-btn"
+        aria-label="Close project details"
+        (click)="dismiss.emit()"
+      ></button>
     </div>
     <h2 id="detail-title"><app-project-title [project]="project"></app-project-title></h2>
     <p class="summary">{{ project.summary }}</p>
