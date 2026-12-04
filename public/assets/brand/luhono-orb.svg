@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 388" role="img" aria-labelledby="title">
+  <title id="title">Luhono</title>
+  <defs>
+    <radialGradient id="surface" gradientUnits="userSpaceOnUse" cx="194" cy="194" r="194" fx="275.5" fy="93.1" fr="11.6">
+      <stop offset="0" stop-color="#64c1f5"/>
+      <stop offset=".55" stop-color="#22a7f0"/>
+      <stop offset="1" stop-color="#27576f"/>
+    </radialGradient>
+  </defs>
+  <circle cx="194" cy="194" r="194" fill="url(#surface)"/>
+  <path fill="#fff" d="M132 140c14-.3 26 4.3 30 9.3 5.5 6.5 4.6 55.9 4.4 67.3-.3 11.5-.7 24.9-5.1 29.5-4.5 4.6-16.7 5.6-30.3 5.6-19 0-30.6-1.9-35.2-5.3-2.6-1.9-5.3-13.4-6.5-22.7-1.9-15-2.4-64.3 2.5-72.7 2.9-5.1 26-10.8 40.2-11Z"/>
+  <path fill="#fff" d="M257 140c-14.2-.3-25.9 4.3-30.1 9.3-5.5 6.5-4.7 55.9-4.4 67.3.3 11.5.6 24.9 5.1 29.5 4.4 4.6 16.7 5.6 30.2 5.6 19.1 0 30.6-1.9 35.2-5.3 2.7-1.9 5.3-13.4 6.5-22.7 1.9-15 2.4-64.3-2.4-72.7-3-5.1-26-10.8-40.1-11Z"/>
+  <ellipse cx="134.5" cy="201.5" rx="19.8" ry="28.2" fill="#0c3a54"/>
+  <ellipse cx="252" cy="201.5" rx="19.8" ry="28.2" fill="#0c3a54"/>
+  <circle cx="139.5" cy="188.5" r="5" fill="#fff" opacity=".35"/>
+  <circle cx="257" cy="188.5" r="5" fill="#fff" opacity=".35"/>
+</svg>

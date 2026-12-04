@@ -147,3 +147,12 @@ dt {
 .record .org {
   clear: both;
 }
+.org-mark.orb {
+  background: transparent;
+  border: 0;
+  border-radius: 50%;
+}
+.location {
+  display: inline-block;
+  color: var(--muted);
+}
