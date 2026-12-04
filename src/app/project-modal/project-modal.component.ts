@@ -23,12 +23,10 @@ export class ProjectModalComponent implements OnDestroy {
   @Output() dismiss = new EventEmitter<void>();
   @ViewChild('dialog') dialog!: ElementRef<HTMLDialogElement>;
   private readonly doc = inject(DOCUMENT);
-  private previous: HTMLElement | null = null;
   readonly linkLabel = linkLabel;
   index = 0;
   constructor() {
     afterNextRender(() => {
-      this.previous = this.doc.activeElement as HTMLElement;
       this.dialog.nativeElement.showModal();
     });
   }
@@ -37,9 +35,13 @@ export class ProjectModalComponent implements OnDestroy {
   }
   ngOnDestroy(): void {
     if (!this.dialog?.nativeElement.open) return;
-    this.dialog.nativeElement.close();
-    const fallback =
-      this.doc.getElementById('open-' + this.project.slug) ?? this.doc.getElementById('archive-count');
-    (this.previous?.closest('app-project-card') ? this.previous : fallback)?.focus({ preventScroll: true });
+    // Restore focus after Angular has removed the dialog and updated the graph.
+    const opener =
+      this.doc.getElementById('open-' + this.project.slug) ??
+      this.doc.getElementById('archive-count') ??
+      this.doc.getElementById('orbit-view');
+    queueMicrotask(() => {
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
+    });
   }
 }

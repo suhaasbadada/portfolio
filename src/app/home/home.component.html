@@ -27,7 +27,31 @@
           {{ motion.paused() ? '▶ Play' : 'Ⅱ Pause' }}
         </button>
       </div>
-      <div class="network" (pointermove)="trace($event)" (pointerleave)="pointer = null">
+      <div class="orbit-controls">
+        <label for="orbit-view">Explore</label>
+        <select id="orbit-view" #orbit (change)="browse(orbit.value)">
+          <option value="featured" [selected]="branch() === 'featured'">Featured projects</option>
+          <option value="all" [selected]="branch() === 'all'">All {{ count }} projects</option>
+          <optgroup label="By year">
+            @for (y of years; track y) {
+              <option [value]="y" [selected]="branch() === y.toString()">{{ y }}</option>
+            }
+          </optgroup>
+          <optgroup label="By category">
+            @for (c of categories; track c) {
+              <option [value]="c" [selected]="branch() === c">{{ c }}</option>
+            }
+          </optgroup>
+        </select>
+        <span class="meta" role="status">{{ nodes().length }} of {{ count }}</span>
+      </div>
+      <div
+        class="network"
+        [class.dense]="nodes().length > 4"
+        [style.--rows]="rows()"
+        (pointermove)="trace($event)"
+        (pointerleave)="pointer = null"
+      >
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <g class="mesh">
             <path
@@ -51,15 +75,15 @@
               <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r=".6" />
             }
           </g>
-          @for (n of nodes; track n.slug; let i = $index) {
-            <g [style.color]="n.color" [class.hot]="active === i">
-              <line class="edge" x1="50" y1="50" [attr.x2]="spots[i].x" [attr.y2]="spots[i].y" />
+          @for (n of nodes(); track n.slug; let i = $index) {
+            <g [style.color]="n.color" [class.hot]="active === n.slug">
+              <line class="edge" x1="50" y1="50" [attr.x2]="n.x" [attr.y2]="n.y" />
               <line
                 class="packet"
                 x1="50"
                 y1="50"
-                [attr.x2]="spots[i].x"
-                [attr.y2]="spots[i].y"
+                [attr.x2]="n.x"
+                [attr.y2]="n.y"
                 pathLength="100"
                 [style.animation-delay.s]="-1.7 * i"
               />
@@ -73,26 +97,34 @@
           }
         </svg>
         <img class="hub" src="assets/previews/suhaas.webp" alt="Suhaas Rao Badada" width="82" height="82" />
-        @for (n of nodes; track n.slug; let i = $index) {
+        @for (n of nodes(); track n.slug) {
           <a
             class="node"
-            [style.left.%]="spots[i].x"
-            [style.top.%]="spots[i].y"
+            [style.left.%]="n.x"
+            [style.top.%]="n.y"
             [style.--node]="n.color"
-            routerLink="/portfolio"
+            [id]="'open-' + n.slug"
+            [routerLink]="[]"
             [queryParams]="{ project: n.slug }"
-            (mouseenter)="active = i"
+            queryParamsHandling="merge"
+            [state]="{ homeDetail: true }"
+            aria-haspopup="dialog"
+            [attr.aria-label]="n.name + ', ' + n.year + ', ' + n.category"
+            (mouseenter)="active = n.slug"
             (mouseleave)="active = null"
-            (focus)="active = i"
+            (focus)="active = n.slug"
             (blur)="active = null"
-            >{{ n.name }}</a
+            >{{ n.label }}</a
           >
         }
       </div>
       <p class="graph-caption">
         <span aria-hidden="true">↳</span>
-        {{ active === null ? 'Pick a node to open a project.' : nodes[active].hint }}
+        {{ caption }}
       </p>
+      @if (detail(); as p) {
+        <app-project-modal [project]="p" (dismiss)="closeProject()"></app-project-modal>
+      }
     </div>
   </section>
   <section id="selected-work" class="selected" tabindex="-1" aria-labelledby="work-heading">
