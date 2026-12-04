@@ -68,7 +68,7 @@ form p:not(:empty) {
 aside {
   padding: 1.25rem 0;
 }
-aside div {
+aside > div {
   padding: 1rem 0;
   border-bottom: 1px solid var(--line);
 }
@@ -79,41 +79,38 @@ aside h2 {
 aside a {
   overflow-wrap: anywhere;
 }
-.email-card {
-  margin-top: 1rem;
-  padding: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-}
-.email-link {
-  display: block;
+.email-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
   width: fit-content;
   max-width: 100%;
 }
 .address {
-  display: block;
-  color: var(--text);
-  font-weight: 550;
+  margin-right: 0.4rem;
+  overflow-wrap: anywhere;
 }
-.compose {
-  display: inline-block;
-  padding-block: 0.4rem;
-  font-size: 0.88rem;
-}
-.copy-email {
-  padding: 0.4rem 0.75rem;
-  min-height: 40px;
-  margin-top: 0.3rem;
-  border: 1px solid var(--line);
+.email-icon {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 40px;
+  border: 0;
   border-radius: 5px;
-  color: var(--text);
-  background: var(--raised);
-  font: inherit;
-  font-size: 0.85rem;
+  background: transparent;
+  color: var(--primary);
 }
-.copy-email:hover {
-  border-color: var(--primary);
+.email-icon:hover,
+.email-icon:focus-visible {
+  background: var(--raised);
+}
+.email-icon svg {
+  width: 17px;
+  height: 17px;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linejoin: round;
+  fill: none;
 }
 .copy-status:not(:empty) {
   color: var(--muted);
