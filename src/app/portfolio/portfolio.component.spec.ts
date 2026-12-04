@@ -3,12 +3,13 @@ import { Router, RouterModule, provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { PortfolioComponent } from './portfolio.component';
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
+import { ProjectTitleComponent } from '../project-title.component';
 
 describe('Project map navigation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [PortfolioComponent, ProjectModalComponent],
-      imports: [RouterModule],
+      imports: [RouterModule, ProjectTitleComponent],
       providers: [provideRouter([{ path: 'portfolio', component: PortfolioComponent }])],
     }).compileComponents();
   });
@@ -45,10 +46,20 @@ describe('Project map navigation', () => {
     expect(page.querySelectorAll('details').length).toBe(1);
     expect(page.querySelector('summary')?.textContent).toContain('Web apps');
     expect(page.querySelector('dialog h2')?.textContent).toContain('Hoosier Prints');
+    const titleLinks = Array.from(page.querySelectorAll<HTMLAnchorElement>('dialog h2 a'));
+    expect(titleLinks.map((a) => a.href)).toEqual([
+      'https://hoosier-prints.web.app/',
+      'https://github.com/suhaasbadada/hoosier-print',
+    ]);
     page.querySelector<HTMLButtonElement>('.close-btn')!.click();
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(page.querySelector('dialog')).toBeNull();
+    await Promise.resolve(); // Focus is restored after Angular removes the dialog.
     expect(TestBed.inject(Router).url).toContain('category=Web%20apps');
+    const opener = page.querySelector<HTMLAnchorElement>('#open-hoosier-prints')!;
+    expect(document.activeElement).toBe(opener);
+    const ring = getComputedStyle(opener);
+    expect(parseFloat(ring.outlineWidth) + parseFloat(ring.outlineOffset)).toBeLessThanOrEqual(0);
   });
 });

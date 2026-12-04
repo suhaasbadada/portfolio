@@ -6,11 +6,12 @@ import { filter, firstValueFrom } from 'rxjs';
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
 import { HomeComponent } from './home.component';
 import { ProjectExplorerComponent } from './project-explorer.component';
+import { ProjectTitleComponent } from '../project-title.component';
 
 describe('Homepage project graph', () => {
   it('opens a node over the current homepage and restores its graph on close', async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterModule, ProjectExplorerComponent],
+      imports: [RouterModule, ProjectExplorerComponent, ProjectTitleComponent],
       declarations: [HomeComponent, ProjectModalComponent],
       providers: [provideRouter([{ path: '', component: HomeComponent }]), provideLocationMocks()],
     }).compileComponents();
@@ -23,7 +24,8 @@ describe('Homepage project graph', () => {
     router.setUpLocationChangeListener();
     const nextNavigation = () =>
       firstValueFrom(router.events.pipe(filter((e) => e instanceof NavigationEnd)));
-    expect(new Set(Array.from(home.querySelectorAll('.node'), (n) => n.id)).size).toBe(19);
+    const branchLink = home.querySelector('a[aria-label="Explore Web apps, 5 projects"]')!;
+    expect(home.querySelectorAll('.node').length).toBe(4);
     expect(home.querySelector('[aria-label="Next projects"]')).toBeNull();
     const plot = home.querySelector<SVGSVGElement>('.network')!;
     const initial = plot.viewBox.baseVal.width;
@@ -49,6 +51,11 @@ describe('Homepage project graph', () => {
     await settle();
     expect(plot.viewBox.baseVal.width).toBe(initial);
     expect(height()).toBe(startingHeight);
+    const expand = nextNavigation();
+    branchLink.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    await expand;
+    harness.detectChanges();
+    expect(home.querySelectorAll('.node').length).toBe(5);
     const open = nextNavigation();
     home
       .querySelector('#open-shop-management-system')!
@@ -62,7 +69,7 @@ describe('Homepage project graph', () => {
     home.querySelector<HTMLButtonElement>('dialog .close-btn')!.click();
     await close;
     harness.detectChanges();
-    expect(router.url).toBe('/');
+    expect(router.parseUrl(router.url).queryParams['orbit']).toBe('Web apps');
     expect(home.querySelector('dialog')).toBeNull();
     expect(home.querySelector('#open-shop-management-system')).not.toBeNull();
     const change = nextNavigation();

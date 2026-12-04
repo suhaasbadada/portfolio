@@ -38,7 +38,7 @@
         <span class="meta" role="status">{{ matches().length }} projects</span>
       </div>
       <div #viewport tabindex="-1" class="viewport">
-        <app-project-explorer [projects]="matches()"></app-project-explorer>
+        <app-project-explorer [projects]="matches()" [branch]="branch()"></app-project-explorer>
       </div>
       @if (detail(); as p) {
         <app-project-modal [project]="p" (dismiss)="closeProject()"></app-project-modal>
@@ -53,7 +53,7 @@
     <article class="release">
       <div class="release-copy">
         <p class="meta">Experimental research · Python + Rust</p>
-        <h3>mintWakeWord</h3>
+        <h3><app-project-title [project]="mint"></app-project-title></h3>
         <p>
           I wanted to try a new wake word without starting another hours-long training run. This experiment
           turns a pronunciation into a small file an offline detector can listen for.
@@ -65,7 +65,7 @@
             queryParamsHandling="merge"
             [state]="{ homeDetail: true }"
             >Project details</a
-          ><a href="https://suhaasbadada.github.io/mintwakeword/">Try a wake word</a>
+          >
         </div>
       </div>
       <figure class="wake-example">
@@ -76,14 +76,17 @@
     <article class="release">
       <div class="release-copy">
         <p class="meta">macOS · Rust + Whisper</p>
-        <h3><img src="assets/previews/handsfree-icon.webp" width="38" height="38" alt="" />HandsFree</h3>
+        <h3>
+          <img src="assets/previews/handsfree-icon.webp" width="38" height="38" alt="" /><app-project-title
+            [project]="handsFree"
+          ></app-project-title>
+        </h3>
         <p>
           Tap a shortcut, say what you’re thinking, and the words land in the field you started in. Speech
           stays on your Mac.
         </p>
         <div class="feature-links">
-          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">See the app</a
-          ><a href="https://github.com/suhaasbadada/handsfree">Source code</a>
+          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">Project details</a>
         </div>
       </div>
       <a
@@ -122,12 +125,11 @@
           <div class="feature-body">
             <p class="meta">{{ p.year }} · {{ p.category }}</p>
             <h3>
-              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">{{ p.name }}</a>
+              <app-project-title [project]="p"></app-project-title>
             </h3>
             <p>{{ p.summary }}</p>
             <div class="feature-links">
-              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details</a
-              ><a [href]="p.url">Visit site</a>
+              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details</a>
             </div>
           </div>
         </article>

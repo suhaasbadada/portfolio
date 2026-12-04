@@ -71,15 +71,3 @@ figcaption button:hover {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
-.links {
-  margin-top: 0.8rem;
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-.source-link {
-  text-decoration: underline;
-  text-underline-offset: 0.2em;
-  padding-block: 0.6rem;
-}

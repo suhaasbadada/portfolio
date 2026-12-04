@@ -12,6 +12,8 @@ import { categories, selectedWork, projects } from '../projects';
 })
 export class HomeComponent {
   readonly work = selectedWork;
+  readonly mint = projects.find((p) => p.slug === 'mintwakeword')!;
+  readonly handsFree = projects.find((p) => p.slug === 'handsfree')!;
   readonly count = projects.length;
   readonly categories = categories;
   readonly years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);

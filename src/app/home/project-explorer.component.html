@@ -14,73 +14,72 @@
   (pointerleave)="!plot.hasPointerCapture($event.pointerId) && pointerEnd($event)"
 >
   <defs>
-    <clipPath id="portrait-circle"><circle cx="324" [attr.cy]="graph.height / 2" r="28" /></clipPath>
+    <clipPath id="portrait-circle"><circle cx="324" cy="168" r="37" /></clipPath>
   </defs>
-  @for (g of graph.groups; track g.category) {
-    <g [style.--node]="g.color">
-      <g class="wires" aria-hidden="true">
-        <path
-          [attr.d]="
-            'M324 ' +
-            graph.height / 2 +
-            ' L' +
-            g.spine +
-            ' ' +
-            g.mid +
-            ' M' +
-            g.spine +
-            ' ' +
-            g.nodes[0].y +
-            ' V' +
-            g.nodes[g.nodes.length - 1].y
-          "
-        />
-        @for (n of g.nodes; track n.p.slug) {
-          <path [attr.d]="'M' + g.spine + ' ' + n.y + ' H' + g.end" />
-        }
-        <circle [attr.cx]="g.spine" [attr.cy]="g.mid" r="3" />
-      </g>
-      <text class="category" [attr.x]="g.x + 8" [attr.y]="g.y">{{ g.category }}</text>
-      @for (n of g.nodes; track n.p.slug) {
-        <a
-          class="node"
-          [id]="'open-' + n.p.slug"
-          [routerLink]="[]"
-          [queryParams]="{ project: n.p.slug, page: null }"
-          queryParamsHandling="merge"
-          [state]="{ homeDetail: true }"
-          tabindex="0"
-          aria-haspopup="dialog"
-          [attr.aria-label]="n.p.name + ', ' + n.p.year + ', ' + g.category"
-          (focus)="reveal(n.x + 112, n.y)"
-        >
-          <rect [attr.x]="n.x" [attr.y]="n.y - 14" width="224" height="28" rx="14" />
-          <circle [attr.cx]="n.x + 12" [attr.cy]="n.y" r="3" />
-          <text [attr.x]="n.x + 22" [attr.y]="n.y + 4.5">{{ n.p.name }}</text>
-        </a>
-      }
+  <path class="mesh" [attr.d]="graph.mesh" aria-hidden="true" />
+  @for (n of graph.nodes; track n.key) {
+    <g class="wires" [style.--node]="n.color" aria-hidden="true">
+      <path pathLength="1" class="route" [attr.d]="n.route" />
+      <circle [attr.cx]="n.vx" [attr.cy]="n.vy" r="2.6" />
     </g>
   }
-  <circle cx="324" [attr.cy]="graph.height / 2" r="30" class="portrait-ring" />
+  <circle cx="324" cy="168" r="39" class="portrait-ring" />
   <image
     href="assets/previews/suhaas.webp"
-    x="296"
-    [attr.y]="graph.height / 2 - 28"
-    width="56"
-    height="56"
+    x="287"
+    y="131"
+    width="74"
+    height="74"
     clip-path="url(#portrait-circle)"
     aria-label="Suhaas Rao Badada"
   />
+  @for (n of graph.nodes; track n.key) {
+    <a
+      class="node"
+      [style.--node]="n.color"
+      [id]="(graph.overview ? 'branch-' : 'open-') + n.key"
+      [routerLink]="[]"
+      [queryParams]="
+        graph.overview ? { orbit: n.category, project: null, page: null } : { project: n.key, page: null }
+      "
+      queryParamsHandling="merge"
+      [state]="graph.overview ? {} : { homeDetail: true }"
+      tabindex="0"
+      [attr.aria-haspopup]="graph.overview ? null : 'dialog'"
+      [attr.aria-label]="
+        graph.overview ? 'Explore ' + n.category + ', ' + n.count + ' projects' : n.label + ', ' + n.category
+      "
+      (focus)="reveal(n.x, n.y)"
+    >
+      <rect [attr.x]="n.x - n.w / 2" [attr.y]="n.y - 18" [attr.width]="n.w" height="36" rx="18" />
+      <circle [attr.cx]="n.x - n.w / 2 + 13" [attr.cy]="n.y" r="3" />
+      <text [attr.x]="n.x - n.w / 2 + 23" [attr.y]="n.y + 5">{{ n.label }}</text>
+      @if (graph.overview) {
+        <text class="branch-count" text-anchor="end" [attr.x]="n.x + n.w / 2 - 10" [attr.y]="n.y + 5">
+          {{ n.count }}
+        </text>
+      }
+    </a>
+  }
 </svg>
 <div class="tools">
-  <span id="map-help">Drag to pan · Pinch or scroll to zoom</span>
+  <span id="map-help">
+    @if (graph.overview) {
+      Pick a branch to expand.
+    } @else {
+      <a
+        [routerLink]="[]"
+        [queryParams]="{ orbit: null, page: null, project: null }"
+        queryParamsHandling="merge"
+        >All branches</a
+      >
+    }
+  </span>
   <div role="group" aria-label="Map controls">
     <button type="button" aria-label="Zoom out" (click)="zoomBy(1 / 1.5)" [disabled]="camera.zoom <= 1">
-      −
-    </button>
-    <button type="button" aria-label="Zoom in" (click)="zoomBy(1.5)" [disabled]="camera.zoom >= maxZoom">
-      +
-    </button>
-    <button type="button" aria-label="Fit all visible projects" (click)="fit()">Fit</button>
+      −</button
+    ><button type="button" aria-label="Zoom in" (click)="zoomBy(1.5)" [disabled]="camera.zoom >= maxZoom">
+      +</button
+    ><button type="button" aria-label="Fit all visible projects" (click)="fit()">Fit</button>
   </div>
 </div>

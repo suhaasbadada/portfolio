@@ -54,6 +54,7 @@ export const projects: Project[] = [
     summary: 'Read the page, then shrink the file: a custom OCR model paired with lossless text compression.',
     note: 'Built in under 24 hours for the Luddy Hackathon. A convolutional neural network recognizes the text; adaptive Huffman coding compresses that text without discarding characters.',
     url: 'https://strike3-hackathon.vercel.app',
+    source: github + 'strike3',
     pictures: slides('strike', 3),
     captions: [
       'Compression pipeline overview',
@@ -71,6 +72,7 @@ export const projects: Project[] = [
       'A campus printer finder for IU students who need the nearest available printer, right from their phone.',
     note: 'Geolocation puts nearby printers on a campus map. The installable progressive web app keeps the same finder close at hand on mobile.',
     url: 'https://hoosier-prints.web.app/',
+    source: github + 'hoosier-print',
     pictures: ['assets/hp.png', 'assets/hp-pwa.png'],
     captions: ['Printer locations on the campus map', 'Hoosier Prints in its mobile layout'],
     tags: ['React', 'PWA', 'Firebase', 'Geolocation', 'Python', 'Copilot'],
