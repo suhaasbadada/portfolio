@@ -236,9 +236,3 @@ export const projects: Project[] = [
 export const selectedWork = ['indiana-toxicity-watch', 'strike3', 'hoosier-prints'].map(
   (slug) => projects.find((p) => p.slug === slug)!,
 );
-export const linkLabel = (project: Project) =>
-  project.url.startsWith(github)
-    ? 'Source code'
-    : project.url.includes('devpost.com')
-      ? 'Devpost'
-      : 'Visit site';

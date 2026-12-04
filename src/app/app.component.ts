@@ -9,7 +9,7 @@ import { animateMesh } from './background-mesh';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  @ViewChild('sky') sky!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('sky', { static: true }) sky!: ElementRef<HTMLCanvasElement>;
   constructor() {
     const zone = inject(NgZone), destroy = inject(DestroyRef);
     afterNextRender(() => zone.runOutsideAngular(() => destroy.onDestroy(animateMesh(this.sky.nativeElement))));
