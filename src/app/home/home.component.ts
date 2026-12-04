@@ -38,45 +38,60 @@ export class HomeComponent {
       ? value
       : 'featured';
   });
-  readonly nodes = computed(() => {
+  readonly matches = computed(() => {
     const branch = this.branch();
-    const list =
-      branch === 'featured'
-        ? this.featured.flatMap((slug) => projects.filter((p) => p.slug === slug))
-        : projects.filter((p) => branch === 'all' || branch === String(p.year) || branch === p.category);
-    const rows = Math.ceil(list.length / 2);
-    return list.map((project, i) => {
-      const left = i % 2 === 0;
-      const x = list.length > 4 ? (left ? 21 : 79) : left ? 24 : 76;
-      const y = list.length > 4 ? (100 * (Math.floor(i / 2) + 0.5)) / rows : [22, 27, 75, 81][i];
-      return {
-        ...project,
-        x,
-        y,
-        color: this.colors[project.category],
-        label: project.slug === 'indiana-toxicity-watch' ? 'Toxicity Watch' : project.name,
-      };
-    });
+    return branch === 'featured'
+      ? this.featured.flatMap((slug) => projects.filter((p) => p.slug === slug))
+      : projects.filter((p) => branch === 'all' || branch === String(p.year) || branch === p.category);
   });
-  readonly rows = computed(() => Math.ceil(this.nodes().length / 2));
+  private readonly batchSize = 4;
+  readonly pages = computed(() => Math.ceil(this.matches().length / this.batchSize));
+  readonly page = computed(() => {
+    // Old shared project links predate the page parameter. Reveal their node on dismissal.
+    const index = this.matches().findIndex((p) => p.slug === this.params().get('project'));
+    if (index >= 0) return Math.floor(index / this.batchSize) + 1;
+    const value = Number(this.params().get('page'));
+    return Number.isInteger(value) ? Math.min(this.pages(), Math.max(1, value)) : 1;
+  });
+  readonly start = computed(() => (this.page() - 1) * this.batchSize);
+  readonly nodes = computed(() => {
+    return this.matches()
+      .slice(this.start(), this.start() + this.batchSize)
+      .map((project, i) => {
+        return {
+          ...project,
+          x: i % 2 === 0 ? 24 : 76,
+          y: [22, 27, 75, 81][i],
+          color: this.colors[project.category],
+          label: project.slug === 'indiana-toxicity-watch' ? 'Toxicity Watch' : project.name,
+        };
+      });
+  });
   readonly detail = computed(() => projects.find((p) => p.slug === this.params().get('project')));
   closeProject(): void {
     if ((this.location.getState() as { homeDetail?: boolean })?.homeDetail) this.location.back();
     else
       void this.router.navigate([], {
         relativeTo: this.route,
-        queryParams: { project: null },
+        queryParams: { project: null, page: this.page() === 1 ? null : this.page() },
         queryParamsHandling: 'merge',
         replaceUrl: true,
       });
   }
   active: string | null = null;
   browse(value: string): void {
+    this.updateGraph(value, 1);
+  }
+  turn(direction: number): void {
+    if (this.pages() < 2) return;
+    this.updateGraph(this.branch(), 1 + ((this.page() - 1 + direction + this.pages()) % this.pages()));
+  }
+  private updateGraph(branch: string, page: number): void {
     this.active = null;
     this.pointer = null;
     void this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { orbit: value === 'featured' ? null : value },
+      queryParams: { orbit: branch === 'featured' ? null : branch, page: page === 1 ? null : page },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
