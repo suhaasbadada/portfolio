@@ -4,6 +4,8 @@
 
 An Angular 19 portfolio with an interactive project map, searchable command palette (`⌘/Ctrl K`), and shareable project dialogs. Angular prerenders the routes; Firebase Hosting serves the generated site.
 
+**New contributor or coding agent?** Start with [AGENTS.md](AGENTS.md) for the route map, project-dialog behavior, and checks to run for the area you change.
+
 ## Run locally
 
 Use Node.js 22 LTS and npm. From the repository root:
