@@ -204,8 +204,7 @@ li:last-child::before {
   font-weight: 560;
   line-height: 1.25;
 }
-.project-node:hover,
-.project-node:focus-visible,
+.project-node:not([data-project-return='pointer']):is(:hover, :focus-visible),
 summary:hover {
   border-color: var(--primary);
   background: var(--raised);

@@ -36,6 +36,7 @@
   @for (n of graph.nodes; track n.key) {
     <a
       class="node"
+      projectDialogTrigger
       [style.--node]="n.color"
       [id]="(graph.overview ? 'branch-' : 'open-') + n.key"
       [routerLink]="[]"

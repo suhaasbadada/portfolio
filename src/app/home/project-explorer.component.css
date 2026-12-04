@@ -74,8 +74,8 @@
   font: 14px var(--sans);
   fill: var(--text);
 }
-.node:hover rect,
-.node:focus-visible rect {
+.node:not([data-project-return='pointer']):is(:hover, :focus-visible) rect,
+.node[data-project-return='keyboard']:focus rect {
   stroke: var(--node);
   stroke-width: 3;
   fill: var(--raised);

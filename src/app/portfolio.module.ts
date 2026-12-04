@@ -8,6 +8,7 @@ import { HomeComponent } from './home/home.component';
 import { ProjectExplorerComponent } from './home/project-explorer.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
+import { ProjectDialogTriggerDirective } from './project-modal/project-dialog-trigger.directive';
 import { ProjectTitleComponent } from './project-title.component';
 import { ContactComponent } from './contact/contact.component';
 import { SocialLinksComponent } from './social-links.component';
@@ -22,6 +23,7 @@ import { SocialLinksComponent } from './social-links.component';
   ],
   imports: [
     ProjectModalComponent,
+    ProjectDialogTriggerDirective,
     ProjectTitleComponent,
     BrowserModule,
     AppRoutingModule,

@@ -105,9 +105,13 @@ summary {
   touch-action: manipulation;
 }
 /* Keep keyboard focus inside the target, including when a dialog restores focus. */
-:focus-visible {
+:focus-visible,
+a[data-project-return='keyboard']:focus {
   outline: 2px solid currentColor;
   outline-offset: -2px;
+}
+a[data-project-return='pointer']:focus {
+  outline: none;
 }
 ::selection {
   background: var(--primary);

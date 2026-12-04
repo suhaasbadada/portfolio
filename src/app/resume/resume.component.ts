@@ -4,10 +4,11 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { projects } from '../projects';
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
+import { ProjectDialogTriggerDirective } from '../project-modal/project-dialog-trigger.directive';
 @Component({
   selector: 'app-resume',
   standalone: true,
-  imports: [RouterLink, ProjectModalComponent],
+  imports: [RouterLink, ProjectModalComponent, ProjectDialogTriggerDirective],
   templateUrl: './resume.component.html',
   styleUrl: './resume.component.css',
 })
