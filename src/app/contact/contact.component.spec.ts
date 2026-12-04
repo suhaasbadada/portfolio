@@ -24,6 +24,24 @@ describe('Contact form (stubbed delivery)', () => {
     expect(fixture.nativeElement.querySelector('#name-error')).toBeNull();
     expect(send).not.toHaveBeenCalled();
   });
+  it('shows all required errors without moving the fields or send button', () => {
+    const root: HTMLElement = fixture.nativeElement;
+    const form = root.querySelector('form')!;
+    const fields = Array.from(form.querySelectorAll<HTMLElement>('input, textarea, button[type="submit"]'));
+    const positions = () =>
+      fields.map((field) => field.getBoundingClientRect().top - form.getBoundingClientRect().top);
+    const before = positions();
+    fields[3].click();
+    fixture.detectChanges();
+    expect(positions()).toEqual(before);
+    for (const field of fields.slice(0, 3)) {
+      expect(field.getAttribute('aria-invalid')).toBe('true');
+      const id = field.getAttribute('aria-describedby');
+      expect(root.querySelector(`#${id}`)?.textContent?.trim()).toBe('Required');
+    }
+    expect(document.activeElement).toBe(fields[0]);
+    expect(send).not.toHaveBeenCalled();
+  });
   it('reports a rejected request and preserves the draft for retry', async () => {
     c.form.setValue(draft);
     send.and.resolveTo({ ok: false });
