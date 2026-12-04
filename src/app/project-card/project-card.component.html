@@ -14,6 +14,23 @@
       >
     </h2>
     <p>{{ project.summary }}</p>
+    @if (project.slug === 'handsfree') {
+      <a
+        class="app-preview"
+        routerLink="/portfolio"
+        [queryParams]="{ project: project.slug }"
+        queryParamsHandling="merge"
+        [state]="{ archiveDetail: true }"
+        aria-label="View HandsFree screenshots"
+      >
+        <img
+          src="assets/previews/handsfree-window.webp"
+          alt="HandsFree’s Mac app with a private dictation editor"
+          width="1090"
+          height="912"
+        />
+      </a>
+    }
   </div>
   <div class="row-actions">
     <a
@@ -26,8 +43,8 @@
       [attr.aria-label]="'Details: ' + project.name"
       >Details →</a
     ><a [href]="project.url" [attr.aria-label]="linkLabel(project) + ': ' + project.name"
-       >{{ linkLabel(project) }} ↗</a
-     >
+      >{{ linkLabel(project) }} ↗</a
+    >
     @if (project.source) {
       <a [href]="project.source" [attr.aria-label]="'Source code: ' + project.name">Source code ↗</a>
     }

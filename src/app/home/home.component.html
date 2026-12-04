@@ -1,101 +1,164 @@
 <div class="shell">
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
-      <p class="eyebrow">Software engineering portfolio</p>
-      <h1 id="hero-title">Suhaas Rao<br />Badada<span>.</span></h1>
-      <p class="role">Founding Software Engineer at <strong>Luhono</strong></p>
+      <p class="prompt"><span>suhaas&#64;portfolio</span>:~$ whoami</p>
+      <h1 id="hero-title">Suhaas Rao Badada</h1>
+      <p class="role">
+        Founding Software Engineer at <a routerLink="/resume" fragment="experience">Luhono</a>
+      </p>
       <p class="ownership">
-        I took an AI companion platform from zero to its first live chat, building checkout, provisioning and
-        onboarding along the way.
+        I built the path from checkout to someone’s first live chat on our AI companion platform. Before
+        Luhono, I worked on clinical data and mapped chemical releases across Indiana.
       </p>
       <div class="actions">
-        <a class="action primary" [routerLink]="[]" fragment="selected-work"
-          >View selected work <span aria-hidden="true">↓</span></a
-        ><a class="action" routerLink="/resume">My résumé <span aria-hidden="true">→</span></a>
+        <a class="action primary" [routerLink]="[]" fragment="selected-work">View selected work ↓</a
+        ><a routerLink="/resume">My résumé →</a>
       </div>
     </div>
-    <figure class="terminal">
-      <div class="term-top">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/profile</span
-        ><span aria-hidden="true">⌁</span>
+    <div class="graph" [class.paused]="motion.paused()" role="group" aria-label="Interactive project graph">
+      <div class="term-head">
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects</span
+        ><button
+          type="button"
+          (click)="motion.toggle(); pointer = null"
+          [attr.aria-pressed]="motion.paused()"
+          aria-label="Pause graph motion"
+        >
+          {{ motion.paused() ? '▶ Play' : 'Ⅱ Pause' }}
+        </button>
       </div>
-      <div class="portrait">
-        <img
-          src="assets/previews/portrait.webp"
-          alt="Portrait of Suhaas Rao Badada"
-          width="744"
-          height="900"
-          fetchpriority="high"
-        /><span class="reg r1" aria-hidden="true">+</span><span class="reg r2" aria-hidden="true">+</span
-        ><span class="photo-id" aria-hidden="true">FIG. 01 / SRB</span>
+      <div class="network" (pointermove)="trace($event)" (pointerleave)="pointer = null">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <g class="mesh">
+            <path
+              d="M0 41 L12 40 24 22 39 7 51 16 76 27 93 12 100 18 M0 86 L10 92 22 75 32 52 12 40 M51 16 L50 50 32 52 47 84 61 91 76 81 91 60 100 67 M76 27 L90 43 91 60 M93 12 L90 43 M10 92 L18 100 M47 84 L42 100 M76 81 L89 100"
+            />
+            @for (
+              p of [
+                [12, 40],
+                [39, 7],
+                [51, 16],
+                [93, 12],
+                [10, 92],
+                [32, 52],
+                [47, 84],
+                [61, 91],
+                [91, 60],
+                [90, 43],
+              ];
+              track $index
+            ) {
+              <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r=".6" />
+            }
+          </g>
+          @for (n of nodes; track n.slug; let i = $index) {
+            <g [style.color]="n.color" [class.hot]="active === i">
+              <line class="edge" x1="50" y1="50" [attr.x2]="spots[i].x" [attr.y2]="spots[i].y" />
+              <line
+                class="packet"
+                x1="50"
+                y1="50"
+                [attr.x2]="spots[i].x"
+                [attr.y2]="spots[i].y"
+                pathLength="100"
+                [style.animation-delay.s]="-1.7 * i"
+              />
+            </g>
+          }
+          @if (pointer; as p) {
+            <g class="trace">
+              <line x1="50" y1="50" [attr.x2]="p.x" [attr.y2]="p.y" />
+              <circle [attr.cx]="p.x" [attr.cy]="p.y" r=".8" />
+            </g>
+          }
+        </svg>
+        <img class="hub" src="assets/previews/suhaas.webp" alt="Suhaas Rao Badada" width="82" height="82" />
+        @for (n of nodes; track n.slug; let i = $index) {
+          <a
+            class="node"
+            [style.left.%]="spots[i].x"
+            [style.top.%]="spots[i].y"
+            [style.--node]="n.color"
+            routerLink="/portfolio"
+            [queryParams]="{ project: n.slug }"
+            (mouseenter)="active = i"
+            (mouseleave)="active = null"
+            (focus)="active = i"
+            (blur)="active = null"
+            >{{ n.name }}</a
+          >
+        }
       </div>
-      <figcaption>
-        <span aria-hidden="true">❯</span> whoami <b>suhaas<span class="cursor" aria-hidden="true"></span></b>
-      </figcaption>
-    </figure>
+      <p class="graph-caption">
+        <span aria-hidden="true">↳</span>
+        {{ active === null ? 'Pick a node to open a project.' : nodes[active].hint }}
+      </p>
+    </div>
   </section>
   <section id="selected-work" class="selected" tabindex="-1" aria-labelledby="work-heading">
     <div class="section-head">
-      <div>
-        <p class="eyebrow">Project index / 01–03</p>
-        <h2 id="work-heading">Selected work</h2>
-      </div>
-      <a routerLink="/portfolio" class="link-arrow"
-        >All {{ count }} projects <span aria-hidden="true">→</span></a
-      >
+      <h2 id="work-heading">Selected work</h2>
+      <a routerLink="/portfolio">All {{ count }} projects →</a>
     </div>
-    <a class="release" routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }"
-      ><img src="assets/previews/handsfree-icon.webp" width="46" height="46" alt="" /><span
-        ><small>Latest release / macOS</small><strong>HandsFree</strong>
-        <span class="release-desc">· On-device dictation for Mac</span></span
-      ><b aria-hidden="true">→</b></a
-    >
+    <article class="release">
+      <div class="release-copy">
+        <p class="meta">macOS · Rust + Whisper</p>
+        <h3><img src="assets/previews/handsfree-icon.webp" width="38" height="38" alt="" />HandsFree</h3>
+        <p>
+          Tap a shortcut, say what you’re thinking, and the words land in the field you started in. Speech
+          stays on your Mac.
+        </p>
+        <div class="feature-links">
+          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">See the app →</a
+          ><a href="https://github.com/suhaasbadada/handsfree">Source code ↗</a>
+        </div>
+      </div>
+      <a
+        class="app-shot"
+        routerLink="/portfolio"
+        [queryParams]="{ project: 'handsfree' }"
+        aria-label="View HandsFree screenshots"
+        ><img
+          src="assets/previews/handsfree-window.webp"
+          width="1090"
+          height="912"
+          alt="HandsFree’s native Mac window, showing the microphone and private editor"
+      /></a>
+    </article>
     <div class="work-grid">
-      @for (p of work; track p.slug; let i = $index) {
+      @for (p of work; track p.slug) {
         <article class="feature">
-          <div class="cover" [attr.data-tone]="i">
-            <div class="cover-label">
-              <span>FIG. 0{{ i + 1 }}</span
-              ><span>{{ p.year }}</span>
-            </div>
-            <img
+          <a
+            class="cover"
+            routerLink="/portfolio"
+            [queryParams]="{ project: p.slug }"
+            [attr.aria-label]="'View ' + p.name"
+            ><img
               [src]="'assets/previews/' + p.slug + '.webp'"
               [alt]="
                 p.slug === 'indiana-toxicity-watch'
-                  ? 'Indiana county incident map'
+                  ? 'County incident map'
                   : p.slug === 'strike3'
-                    ? 'Adaptive Huffman coding tree'
-                    : 'Campus printer finder map'
+                    ? 'Adaptive Huffman tree'
+                    : 'Campus printer map'
               "
               width="800"
               height="450"
               loading="lazy"
-            />
-          </div>
+          /></a>
           <div class="feature-body">
-            <p class="meta">{{ p.category }}</p>
+            <p class="meta">{{ p.year }} · {{ p.category }}</p>
             <h3>
               <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">{{ p.name }}</a>
             </h3>
             <p>{{ p.summary }}</p>
             <div class="feature-links">
-              <a
-                routerLink="/portfolio"
-                [queryParams]="{ project: p.slug }"
-                [attr.aria-label]="'Project details: ' + p.name"
-                >Project details →</a
-              ><a [href]="p.url" [attr.aria-label]="'Visit ' + p.name">Visit site ↗</a>
+              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details →</a
+              ><a [href]="p.url">Visit site ↗</a>
             </div>
           </div>
         </article>
       }
     </div>
-  </section>
-  <section class="next">
-    <div>
-      <p class="eyebrow">Contact</p>
-      <h2>Have a project in mind?</h2>
-    </div>
-    <a class="action" routerLink="/contact">Get in touch <span aria-hidden="true">→</span></a>
   </section>
 </div>

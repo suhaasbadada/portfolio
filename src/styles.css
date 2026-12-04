@@ -1,3 +1,10 @@
+@font-face {
+  font-family: 'Funnel Sans';
+  src: url('/assets/fonts/funnel-sans.woff2') format('woff2');
+  font-weight: 300 800;
+  font-style: normal;
+  font-display: swap;
+}
 :root {
   color-scheme: dark;
   --bg: #101315;
@@ -15,7 +22,7 @@
   --button: #8be4cf;
   --ink: #10241e;
   --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
-  --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --sans: 'Funnel Sans', system-ui, sans-serif;
 }
 [data-theme='light'] {
   color-scheme: light;
@@ -62,8 +69,9 @@ dd {
 h1,
 h2,
 h3 {
-  line-height: 1.08;
-  letter-spacing: -0.045em;
+  line-height: 1.17;
+  font-weight: 570;
+  letter-spacing: normal;
   text-wrap: balance;
 }
 a {
@@ -139,7 +147,7 @@ hr {
   padding-block: clamp(2.4rem, 6vw, 5rem) 2.2rem;
 }
 .page-intro h1 {
-  font-size: clamp(2.9rem, 6vw, 5.6rem);
+  font-size: clamp(2.35rem, 4.3vw, 3.45rem);
   margin: 0.8rem 0 1rem;
 }
 .lede {

@@ -58,3 +58,15 @@ p {
     gap: 1.1rem;
   }
 }
+.app-preview {
+  display: block;
+  width: min(100%, 330px);
+  margin-top: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.app-preview img {
+  width: 100%;
+  height: auto;
+}
