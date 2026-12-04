@@ -1,8 +1,29 @@
-<div class="container" style="margin-top: 25px;">
-    <div class="row justify-content-center">
-        <div *ngFor="let project of projects" class="col-lg-4 col-md-6 mb-4" style="max-width: 380px;">
-            <app-project-card [project]="project"></app-project-card>
-        </div>
-        
-    </div>
-</div>
+<section class="shell archive">
+  <div class="page-intro">
+    <p class="eyebrow">Work / 2020–2026</p>
+    <h1>Project archive<span>.</span></h1>
+    <p class="lede">
+      From a shop database to on-device dictation. Browse by discipline or open a project for its stack,
+      screens and links.
+    </p>
+  </div>
+  <div class="filters" aria-label="Filter projects by discipline" role="group">
+    @for (f of filters; track f) {
+      <a
+        routerLink="/portfolio"
+        [queryParams]="{ category: f === 'All' ? null : f }"
+        [attr.aria-current]="f === category() ? 'true' : null"
+        >{{ f }}</a
+      >
+    }
+  </div>
+  <p id="archive-count" class="meta count" role="status" tabindex="-1">
+    Showing {{ list().length }} of {{ total }} projects <span>Newest first ↓</span>
+  </p>
+  @for (p of list(); track p.slug; let i = $index) {
+    <app-project-card [project]="p" [number]="i + 1"></app-project-card>
+  }
+</section>
+@if (detail(); as p) {
+  <app-project-modal [project]="p" (dismiss)="close()"></app-project-modal>
+}

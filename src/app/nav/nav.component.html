@@ -1,16 +1,101 @@
-<div class="navbar-container">
-    <nav class="custom-navbar navbar-expand-md mb-3">
-      <div class="container">
-        <ul class="nav justify-content-center w-100">
-          <li class="nav-item"><a href="" class="nav-link" routerLink="/home" routerLinkActive="active">Home</a></li>
-          <li class="nav-item"><a href="" class="nav-link" routerLink="/portfolio" routerLinkActive="active">Portfolio</a></li>
-          <li class="nav-item"><a href="" class="nav-link" routerLink="/resume" routerLinkActive="active">Resume</a></li>
-          <li class="nav-item"><a href="" class="nav-link" routerLink="/contact" routerLinkActive="active">Contact</a></li>
-        </ul>
-        <!-- <a routerLink="/home">
-          <img src="photo.png" alt="Profile" class="profile-image">
-        </a> -->
-      </div>
+<header>
+  <div class="shell bar">
+    <a class="brand" routerLink="/home" aria-label="Suhaas Badada, home"
+      ><b aria-hidden="true">s<span>b</span>_</b><span>Suhaas Badada</span></a
+    >
+    <nav aria-label="Main navigation">
+      @for (p of pages; track p.path) {
+        <a
+          [routerLink]="p.path"
+          routerLinkActive="active"
+          #active="routerLinkActive"
+          [class.root-active]="p.path === '/home' && rootActive"
+          [attr.aria-current]="active.isActive || (p.path === '/home' && rootActive) ? 'page' : null"
+          >{{ p.title }}</a
+        >
+      }
     </nav>
+    <div class="utilities">
+      <button
+        class="commands"
+        type="button"
+        (click)="open()"
+        aria-label="Open command palette"
+        aria-haspopup="dialog"
+        title="Commands (⌘/Ctrl K)"
+      >
+        <span aria-hidden="true">&gt;_</span><kbd>⌘ K</kbd></button
+      ><button
+        class="mode"
+        type="button"
+        (click)="theme.toggle()"
+        aria-label="Toggle light or dark theme"
+        title="Toggle theme"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="1.7"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="8" />
+          <path d="M12 4a8 8 0 1 1 0 16z" fill="currentColor" />
+        </svg>
+      </button>
+    </div>
   </div>
-  
+</header>
+<dialog
+  #palette
+  aria-labelledby="palette-title"
+  (cancel)="$event.preventDefault(); close()"
+  (click)="$event.target === palette && close()"
+>
+  <div class="command-inner">
+    <div class="palette-head">
+      <div>
+        <div class="meta">suhaas:~$ navigate</div>
+        <h2 id="palette-title">Command palette</h2>
+      </div>
+      <button class="close-btn" (click)="close()" aria-label="Close command palette">×</button>
+    </div>
+    <label class="sr-only" for="command-search">Find a page or project</label>
+    <div class="query">
+      <span aria-hidden="true">&gt;</span
+      ><input
+        #search
+        id="command-search"
+        role="combobox"
+        aria-controls="command-list"
+        aria-expanded="true"
+        aria-autocomplete="list"
+        [attr.aria-activedescendant]="results.length ? 'cmd-' + index : null"
+        placeholder="Find a page, project or action…"
+        autocomplete="off"
+        (input)="filter(search.value)"
+        (keydown)="key($event)"
+      />
+    </div>
+    <div id="command-list" role="listbox" aria-label="Commands">
+      @for (c of results; track c.title; let i = $index) {
+        <button
+          role="option"
+          [id]="'cmd-' + i"
+          [attr.aria-selected]="i === index"
+          tabindex="-1"
+          (click)="run(c)"
+        >
+          <span>{{ c.title }}</span
+          ><small>{{ c.kind }}</small>
+        </button>
+      }
+    </div>
+    @if (!results.length) {
+      <p role="status">No matches. Try a project name or “theme”.</p>
+    }
+    <div class="hints">↑ ↓ Browse <span>↵ Select</span> Esc Close</div>
+  </div>
+</dialog>

@@ -1,77 +1,95 @@
-<div class="contact-form">
-  <h2>Get in Touch!</h2>
-  <hr>
-  <form [formGroup]="contactForm" (ngSubmit)="onSubmit()">
-    <div class="form-group-row">
-      <div class="form-group">
-        <input 
-          type="text" 
-          id="name"
-          formControlName="name"
-          class="form-control"
-          [ngClass]="{'invalid': submitted && contactForm.get('message')?.errors}"
-          placeholder="Name"
-        >
-        <div class="error-message" *ngIf="submitted && contactForm.get('message')?.errors?.['required']">
-          Name is required
+<section class="shell contact">
+  <div class="page-intro">
+    <p class="eyebrow">Contact / direct line</p>
+    <h1>Let’s talk<span>.</span></h1>
+    <p class="lede">Have a project, a role or a question about something I built? Send me a note.</p>
+  </div>
+  <div class="contact-grid">
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+      <h2>Send a message</h2>
+      <div class="pair">
+        <div>
+          <label for="name">Your name</label
+          ><input
+            id="name"
+            formControlName="name"
+            autocomplete="name"
+            required
+            [readOnly]="state === 'sending'"
+            [attr.aria-invalid]="error('name')"
+            [attr.aria-describedby]="error('name') ? 'name-error' : null"
+          />
+          @if (error('name')) {
+            <small id="name-error">Enter your name.</small>
+          }
+        </div>
+        <div>
+          <label for="email">Email address</label
+          ><input
+            id="email"
+            type="email"
+            formControlName="email"
+            autocomplete="email"
+            required
+            [readOnly]="state === 'sending'"
+            [attr.aria-invalid]="error('email')"
+            [attr.aria-describedby]="error('email') ? 'email-error' : null"
+          />
+          @if (error('email')) {
+            <small id="email-error">{{
+              form.controls.email.hasError('required')
+                ? 'Enter your email address.'
+                : 'Use an address like name@example.com.'
+            }}</small>
+          }
         </div>
       </div>
-
-      <div class="form-group">
-        <input 
-          type="email" 
-          id="email"
-          formControlName="email"
-          class="form-control"
-          [ngClass]="{'invalid': submitted && contactForm.get('email')?.errors}"
-          placeholder="Email"
-        >
-        <div class="error-message" *ngIf="submitted && contactForm.get('email')?.errors?.['required']">
-          Email is required
-        </div>
-        <div class="error-message" *ngIf="submitted && contactForm.get('email')?.errors?.['email']">
-          Please enter a valid email
-        </div>
-      </div>
-    </div>
-    
-    <div class="form-group">
-      <label for="message">Message:</label>
-      <textarea 
+      <label for="message">Message</label
+      ><textarea
         id="message"
         formControlName="message"
-        class="form-control form-control-full"
-        rows="4"
-        [ngClass]="{'invalid': submitted && contactForm.get('message')?.errors}"
+        rows="6"
+        required
+        [readOnly]="state === 'sending'"
+        [attr.aria-invalid]="error('message')"
+        [attr.aria-describedby]="error('message') ? 'message-error' : null"
       ></textarea>
-      <div class="error-message" *ngIf="submitted && contactForm.get('message')?.errors?.['required']">
-        Message is required
+      @if (error('message')) {
+        <small id="message-error">Write a message before sending.</small>
+      }
+      <button class="action primary" type="submit" [disabled]="state === 'sending'">
+        {{ state === 'sending' ? 'Sending…' : 'Send message →' }}
+      </button>
+      <p role="status" aria-live="polite" [class.error]="state === 'error'">
+        @switch (state) {
+          @case ('sending') {
+            Sending your message…
+          }
+          @case ('success') {
+            Thanks — your message was sent.
+          }
+          @case ('error') {
+            Your message didn’t send. Your draft is still here. Try again or email me directly.
+          }
+        }
+      </p>
+    </form>
+    <aside>
+      <p class="eyebrow">Other ways to reach me</p>
+      <div>
+        <h2>Email</h2>
+        <a href="mailto:suhaasbadada.dev@gmail.com">suhaasbadada.dev&#64;gmail.com ↗</a>
       </div>
-    </div>
-    
-    <button 
-      type="submit" 
-      class="btn"
-      [disabled]="isSubmitting">
-      {{ isSubmitting ? 'Sending...' : 'Send!' }}
-    </button>
-  </form>
-
-  <!-- Social Links Footer -->
-  <div class="contact-footer">
-    <div class="social-links">
-      <a href="https://www.linkedin.com/in/suhaasbadada" target="_blank" class="social-link" title="LinkedIn">
-        <img src="assets/linkedin-logo.png" alt="LinkedIn">
-      </a>
-      <a href="https://github.com/suhaasbadada" target="_blank" class="social-link" title="GitHub">
-        <img src="assets/github-logo.png" alt="GitHub">
-      </a>
-      <a href="https://calendly.com/suhaasbadada-dev/30min" target="_blank" class="social-link" title="Calendly">
-        <img src="assets/calendly.svg" alt="Calendly" class="calendly-icon">
-      </a>
-      <a href="https://www.instagram.com/suhaasbadada" target="_blank" class="social-link" title="Instagram">
-        <img src="assets/instagram-logo.png" alt="Instagram">
-      </a>
-    </div>
+      <div>
+        <h2>Schedule a call</h2>
+        <a href="https://calendly.com/suhaasbadada-dev/30min">Find a time on Calendly ↗</a>
+      </div>
+      <div>
+        <h2>Elsewhere</h2>
+        <a href="https://www.linkedin.com/in/suhaasbadada">LinkedIn ↗</a> ·
+        <a href="https://github.com/suhaasbadada">GitHub ↗</a> ·
+        <a href="https://www.instagram.com/suhaasbadada">Instagram ↗</a>
+      </div>
+    </aside>
   </div>
-</div>
+</section>

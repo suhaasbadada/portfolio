@@ -1,35 +1,30 @@
 import { TestBed } from '@angular/core/testing';
-import { RouterModule } from '@angular/router';
+import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
+import { NavComponent } from './nav/nav.component';
+import { RouterModule } from '@angular/router';
 
-describe('AppComponent', () => {
+describe('Navigation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [
-        RouterModule.forRoot([])
-      ],
-      declarations: [
-        AppComponent
-      ],
+      imports: [RouterModule],
+      declarations: [AppComponent, NavComponent],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
-
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
-  });
-
-  it(`should have as title 'SuhaasPortfolio'`, () => {
-    const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('SuhaasPortfolio');
-  });
-
-  it('should render title', () => {
+  it('keeps navigation available outside the palette and restores focus when dismissed', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, SuhaasPortfolio');
+    const root = fixture.nativeElement as HTMLElement;
+    expect(root.querySelectorAll('nav a').length).toBe(4);
+    const trigger = root.querySelector<HTMLButtonElement>('[aria-label="Open command palette"]')!;
+    trigger.focus();
+    trigger.click();
+    fixture.detectChanges();
+    expect(root.querySelector('dialog')?.open).toBeTrue();
+    expect(document.activeElement?.id).toBe('command-search');
+    root.querySelector<HTMLButtonElement>('[aria-label="Close command palette"]')!.click();
+    expect(root.querySelector('dialog')?.open).toBeFalse();
+    expect(document.activeElement).toBe(trigger);
   });
 });

@@ -1,304 +1,165 @@
-<div class="resume-container" #resumeContainer>
-    <aside class="resume-side-panel">
-        <nav class="side-nav">
-            <a href="#summary" class="nav-link">Summary</a> <!-- Added Summary link -->
-            <a href="#education" class="nav-link">Education</a>
-            <a href="#skills" class="nav-link">Skills</a>
-            <a href="#experience" class="nav-link">Experience</a>
-            <a href="#projects" class="nav-link">Projects</a>
-            <a href="#publications" class="nav-link">Publications</a>
-            <a href="#awards" class="nav-link">Awards</a>
-            <a href="/assets/Suhaas_Badada_Resume.pdf" download="Suhaas_Badada_Resume.pdf" class="nav-link download-resume-link">
-                <i class="material-icons">file_download</i> Download Resume
-            </a>
-        </nav>
-    </aside>
-
-    <div class="resume-page">
-        <div class="sticky-nav-container">
-            <nav class="section-nav">
-                <a href="#summary" class="nav-link">Summary</a> <!-- Added Summary link -->
-                <a href="#education" class="nav-link">Education</a>
-                <a href="#skills" class="nav-link">Skills</a>
-                <a href="#experience" class="nav-link">Experience</a>
-                <a href="#projects" class="nav-link">Projects</a>
-                <a href="#publications" class="nav-link">Publications</a>
-                <a href="#awards" class="nav-link">Awards</a>
-            </nav>
-        </div>
-        
-    <hr>
-    <h1>Suhaas Rao Badada</h1>
-    <p>📍 Bloomington, IN, USA</p>
-        <div class="contact-info">
-            <a href="tel:812-803-0562" class="contact-item" title="Call">
-                <i class="material-icons">phone</i>
-            </a>
-            <a href="mailto:suhaasbadada.dev@gmail.com" class="contact-item" title="Email">
-                <i class="material-icons">email</i>
-            </a>
-            <a href="https://linkedin.com/in/suhaasbadada" target="_blank" class="contact-item linkedin-contact" title="LinkedIn">
-                <span class="linkedin-glyph" aria-hidden="true">in</span>
-            </a>
-            <a href="https://github.com/suhaasbadada" target="_blank" class="contact-item github-contact" title="GitHub">
-                <svg class="brand-icon-svg" viewBox="0 0 24 24" aria-hidden="true">
-                    <path d="M12 .5C5.649.5.5 5.649.5 12c0 5.084 3.292 9.398 7.861 10.92.575.106.785-.25.785-.556 0-.274-.01-1-.016-1.962-3.198.695-3.873-1.541-3.873-1.541-.523-1.328-1.278-1.682-1.278-1.682-1.045-.714.079-.699.079-.699 1.155.081 1.763 1.186 1.763 1.186 1.027 1.76 2.695 1.252 3.352.958.104-.744.402-1.252.731-1.54-2.553-.291-5.238-1.276-5.238-5.681 0-1.255.449-2.282 1.185-3.086-.119-.291-.513-1.462.113-3.049 0 0 .967-.31 3.17 1.179a11.04 11.04 0 0 1 2.885-.388c.979.004 1.966.132 2.886.388 2.2-1.49 3.166-1.179 3.166-1.179.628 1.587.234 2.758.115 3.049.738.804 1.183 1.831 1.183 3.086 0 4.416-2.689 5.386-5.252 5.671.413.355.781 1.055.781 2.126 0 1.535-.014 2.772-.014 3.148 0 .309.207.668.79.555C20.212 21.395 23.5 17.082 23.5 12 23.5 5.649 18.351.5 12 .5Z" />
-                </svg>
-            </a>
-        </div>
-
-        <!-- Added Summary Section -->
-        <section id="summary" class="resume-section">
-            <h2>SUMMARY</h2>
-            <div class="summary-content">
-                <p>Full-stack Software Engineer skilled in FastAPI, Next.js, ASP.NET MVC, and Angular with hands-on experience through internships,
-research work, and projects. Experienced in building scalable APIs, microservices, and data-driven applications that deliver real-world
-impact. Winner of multiple hackathons.</p>
+<div class="shell resume">
+  <header id="summary" class="page-intro">
+    <p class="eyebrow">Résumé / Suhaas Rao Badada</p>
+    <h1>Experience<span>.</span></h1>
+    <p class="lede">
+      Founding Software Engineer at Luhono. Before building an AI companion platform, I worked on clinical
+      data, environmental health and machine learning at Indiana University.
+    </p>
+    <div class="resume-actions">
+      <a class="action primary" href="/assets/Suhaas_Badada_Resume.pdf" download="Suhaas_Badada_Resume.pdf"
+        >Download résumé <span aria-hidden="true">↓</span></a
+      ><a class="action" routerLink="/contact">Get in touch →</a>
+    </div>
+  </header>
+  <div class="resume-grid">
+    <nav aria-label="Résumé sections">
+      <p class="eyebrow">On this page</p>
+      @for (item of ['Experience', 'Skills', 'Education', 'Projects', 'Publications', 'Awards']; track item) {
+        <a routerLink="/resume" [fragment]="item.toLowerCase()">{{ item }} ↓</a>
+      }
+    </nav>
+    <div class="record">
+      <section id="experience">
+        <h2>Work history</h2>
+        <article class="current">
+          <p class="date"><i></i> Jul 2026 – Present</p>
+          <h3>Founding Software Engineer</h3>
+          <p class="org">Luhono</p>
+          <ul>
+            <li>
+              Took the AI companion platform from 0→1, building the customer journey from checkout and
+              provisioning through onboarding and first live chat.
+            </li>
+            <li>
+              Built reliable streaming and replay for conversations, and AI research and report workflows
+              across React, TypeScript, Python and Go.
+            </li>
+          </ul>
+        </article>
+        <article>
+          <p class="date">Jan 2026 – May 2026</p>
+          <h3>Software Developer, Data &amp; AI</h3>
+          <p class="org">Indiana University School of Medicine · Indianapolis</p>
+          <p>
+            Built Python pipelines to extract phenotype and genotype data from clinical records. Worked with
+            clinicians to validate document classification and extraction for clinical reports.
+          </p>
+        </article>
+        <article>
+          <p class="date">Jul 2025 – May 2026</p>
+          <h3>Research &amp; teaching</h3>
+          <p class="org">IU Luddy School of Informatics, Computing, and Engineering · Bloomington</p>
+          <ul>
+            <li>
+              <strong>LLM unlearning research · Jan–May 2026.</strong> Investigated privacy-preserving
+              unlearning with Prof. Haixu Tang and built an
+              <a href="https://unlearning-experiments.streamlit.app">evaluation framework ↗</a> for comparing
+              models and datasets.
+            </li>
+            <li>
+              <strong>Associate Instructor, Biomedical Data Science in Practice · Jan–May 2026.</strong>
+              Mentored students working with NIH All of Us datasets, Python and R.
+            </li>
+            <li>
+              <strong>Associate Instructor, Computer Networks · Aug–Dec 2025.</strong> Taught socket
+              programming and distributed systems in C, developing tests and rubrics for a class of 140+.
+            </li>
+          </ul>
+        </article>
+        <article>
+          <p class="date">Jul 2025 – Dec 2025</p>
+          <h3>Software Developer, Data &amp; AI</h3>
+          <p class="org">O’Neill School of Public and Environmental Affairs · Indianapolis</p>
+          <p>
+            Designed and deployed
+            <a href="https://toxwatch.oneill.indiana.edu/">Indiana Toxicity Watch ↗</a> with public health
+            experts. Built dashboards for chemical releases, population exposure and high-risk sites across
+            90+ counties.
+          </p>
+        </article>
+        <article>
+          <p class="date">May 2022 – Jun 2023</p>
+          <h3>Data science &amp; software development internships</h3>
+          <p class="org">Becton Dickinson · Bangalore</p>
+          <ul>
+            <li>
+              <strong>Data Science Intern · Jan–Jun 2023.</strong> Integrated customer engagement data from
+              multiple sources and developed product recommendation models.
+            </li>
+            <li>
+              <strong>Software Development Engineer Intern · May–Jul 2022.</strong> Built a portal for
+              administrators to query and analyze formulary data.
+            </li>
+          </ul>
+        </article>
+      </section>
+      <section id="skills">
+        <h2>Technical skills</h2>
+        <dl>
+          @for (s of skills; track s[0]) {
+            <div>
+              <dt>{{ s[0] }}</dt>
+              <dd>{{ s[1] }}</dd>
             </div>
-        </section>
-
-        <section id="education" class="resume-section">
-            <h2>EDUCATION</h2>
-            <div 
-                class="education-item"
-                *ngFor="let edu of education" 
-            >
-                <div class="education-header">
-                    <div class="company-header">
-                        <img 
-                            [src]="edu.institution.includes('Indiana') ? 'assets/iu.jpeg' : 'assets/vit.jpeg'" 
-                            [alt]="edu.institution"
-                            class="company-logo">
-                        <h3>{{ edu.institution }}</h3>
-                    </div>
-                    <span class="date">{{ edu.duration }}</span>
-                </div>
-                <div class="education-header">
-                    <p><i>{{ edu.degree }}</i></p>
-                    <div class="education-grade-section">
-                        <span>{{ edu.grade }}</span>
-                        <button class="transcript-button" (click)="openTranscript(edu.institution.includes('Indiana') ? 'IUB_transcript.pdf' : 'VIT_transcript.pdf')" title="View Transcript">
-                            view
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="skills" class="resume-section">
-            <h2>TECHNICAL SKILLS</h2>
-            <div class="skills-category">
-                <strong>Programming Languages</strong>
-                <em>
-                    <span class="skill-box">C#</span>
-                    <span class="skill-box">C++</span>
-                    <span class="skill-box">GoLang</span>
-                    <span class="skill-box">Java</span>
-                    <span class="skill-box">Python</span>                  
-                    <span class="skill-box">Typescript</span>
-                </em>
-            </div>
-            <div class="skills-category">
-                <strong>Frameworks</strong>
-                <em>
-                  <span class="skill-box">Angular</span>
-                  <span class="skill-box">ASP.NET</span>
-                  <span class="skill-box">FastAPI</span>
-                  <span class="skill-box">Flask</span>
-                  <span class="skill-box">Gin</span>
-                  <span class="skill-box">Langchain</span>
-                </em>
-            </div>
-            <div class="skills-category">
-                <strong>Database</strong>
-                <em>
-                    <span class="skill-box">Firebase</span>
-                    <span class="skill-box">MongoDB</span>
-                    <span class="skill-box">SQL</span>                    
-                </em>
-            </div>
-            <div class="skills-category">
-                <strong>Machine Learning & AI</strong>
-                <em>
-                    <span class="skill-box">Data Science</span>
-                    <span class="skill-box">Machine Learning</span>
-                    <span class="skill-box">Prompt Engineering</span>
-                </em>
-            </div>
-            <div class="skills-category">
-                <strong>Tools</strong>
-                <em>
-                    <span class="skill-box">Azure ML Studio</span>
-                    <span class="skill-box">Git</span>
-                    <span class="skill-box">PowerBI</span>
-                    <span class="skill-box">SQL Server Management Studio</span>
-                </em>
-            </div>
-            <div class="skills-category">
-                <strong>Certifications</strong>
-                <em>
-                    <a *ngFor="let cert of certifications_urls" [href]="cert.url" target="_blank" class="skill-box certification-link">
-                        {{ cert.name }}
-                    </a>
-                </em>
-            </div>
-        </section>
-
-<section id="experience" class="resume-section">
-    <h2>EXPERIENCE</h2>
-
-    <div class="experience-item">
-        <div class="experience-header">
-            <div class="company-header">
-                <img src="assets/iusm.jpeg" alt="Indiana University School of Medicine" class="company-logo">
-                <div class="company-info">
-                    <h3>Indiana University School of Medicine</h3>
-                    <p class="location"> Indianapolis, IN</p>
-                </div>
-            </div>
-            <span class="date">Jan 2026 – May 2026</span>
-        </div>
- <div class="role-item">
-            <p><i>Software Developer, Data & AI</i> <span class="role-date">Jan 2026 – May 2026</span></p>
+          }
+        </dl>
+        <h3 class="minor">Certifications</h3>
         <ul>
-            <li>Built HIPAA-compliant Python pipelines to extract phenotype and genotype data from over 6,450 patient EMRs, improving
-clinical report retrieval speed by 6x.</li>
-            <li>Automated document classification and extraction workflows, achieving 60% performance gains.</li>
-            <li>Collaborated with clinicians and engineers to validate the extraction logic and ensure regulatory compliance.</li>
+          <li>
+            <a href="https://www.udemy.com/certificate/UC-7f30281f-8e37-45a5-89f7-3aca2116427d/"
+              >Angular and ASP.NET Core ↗</a
+            >
+          </li>
+          <li>
+            <a href="https://www.udemy.com/certificate/UC-ed2a918f-7b55-4abf-8a8c-bf338cc6ce41/"
+              >Docker and Kubernetes ↗</a
+            >
+          </li>
+          <li>
+            <a href="https://www.udemy.com/certificate/UC-3014b25b-4aae-4f07-8921-f80dbe586b8c/"
+              >Python for data science and machine learning ↗</a
+            >
+          </li>
         </ul>
+      </section>
+      <section id="education">
+        <h2>Education</h2>
+        <article>
+          <p class="date">Aug 2024 – May 2026</p>
+          <h3>Indiana University Bloomington</h3>
+          <p>MS, Computer Science · 3.9 / 4.0</p>
+          <a href="assets/IUB_transcript.pdf">IU transcript (PDF)</a>
+        </article>
+        <article>
+          <p class="date">Jul 2019 – May 2023</p>
+          <h3>Vellore Institute of Technology</h3>
+          <p>Bachelor’s, Computer Science · 8.7 / 10</p>
+          <a href="assets/VIT_transcript.pdf">VIT transcript (PDF)</a>
+        </article>
+      </section>
+      <section id="projects">
+        <h2>Projects</h2>
+        <p>Highlights include Indiana Toxicity Watch, Strike3 and Hoosier Prints.</p>
+        <a class="link-arrow" routerLink="/portfolio">Browse the full archive →</a>
+      </section>
+      <section id="publications">
+        <h2>Publication</h2>
+        <p>
+          “Predicting Cardiovascular Disease (CVD) Risk Over Time Utilising Multifaceted Health and Lifestyle
+          Parameters.” <em>International Journal of Science and Research</em>, 2023.
+        </p>
+        <a href="https://www.ijsr.net/getabstract.php?paperid=SR23911102627">Read the paper ↗</a>
+      </section>
+      <section id="awards">
+        <h2>Awards &amp; recognition</h2>
+        <ul>
+          <li>Luddy Hackathon winner, three editions: Strike3, InnovAIte and Indiana Toxicity Watch.</li>
+          <li>MLH Hoya Hacks, Google Cloud Track winner: Am I Okay.</li>
+          <li>Vernon Clapp IDEA Competition semifinalist: MailMart.</li>
+          <li>Luddy typing competition, two-time winner (100+ WPM).</li>
+        </ul>
+      </section>
     </div>
-    </div>
-
-    <div class="experience-item">
-        <div class="experience-header">
-            <div class="company-header">
-                <img src="assets/luddy_logo.jpeg" alt="Indiana University Luddy School" class="company-logo">
-                <div class="company-info">
-                    <h3>Luddy School of Informatics, Computing, and Engineering</h3>
-                    <p class="location">Bloomington, IN</p>
-                </div>
-            </div>
-            <span class="date">Jul 2025 – May 2026</span>
-        </div>
-        <div class="role-item">
-            <p><i>Research under Prof. Haixu Tang</i> <span class="role-date">Jan 2026 – May 2026</span></p>
-            <ul>
-<li>Investigating privacy-preserving unlearning methods for LLMs, designing algorithms to selectively remove sensitive
-information from model weights while preserving overall knowledge and performance.</li>
-<li>Developing an extensive <a href="https://unlearning-experiments.streamlit.app" target="_blank" rel="noopener noreferrer" class="resume-inline-link"> evaluation framework</a>, to measure unlearning effectiveness across multiple models and datasets.</li>
-            </ul>
-        </div>
-        <div class="role-item">
-            <p><i>Associate Instructor - Biomedical DS in Practice</i> <span class="role-date">Jan 2026 – May 2026</span></p>
-            <ul>
-                <li>Guided students in analyzing large-scale biomedical datasets from the NIH All of Us Research Program, covering cohort building, clinical/socioeconomic data handling, and multimodal analysis.</li>
-	            <li>Supported course delivery by assisting with quizzes, assignments, and project abstracts, providing technical mentorship in Python/R, data wrangling, visualization, and statistical/ML methods.</li>
-	            <li>Advised student teams on designing and executing final research projects, ensuring rigorous methodologies, ethical data usage, and clear communication of findings.</li>
-            </ul>
-        </div>
-        
-        <div class="role-item">
-            <p><i>Associate Instructor - Computer Networks</i> <span class="role-date">Aug 2025 – Dec 2025</span></p>
-            <ul>
-                <li>Instructed and graded for 140+ students across multiple projects covering socket programming, network protocols, and distributed systems fundamentals in C.</li>
-                <li>Developed project specifications, automated tests, and rubrics to evaluate the correctness, efficiency, and design of student implementations.</li>
-                <li>Provided expert technical mentorship, debugging complex issues in protocol design, concurrency, and network I/O during labs and office hours.</li>
-            </ul>
-        </div>
-    </div>
-
- <div class="experience-item">
-        <div class="experience-header">
-            <div class="company-header">
-                <img src="assets/oneill.jpeg" alt="O'Neill School of Public and Environmental Affairs" class="company-logo">
-                <div class="company-info">
-                    <h3>O'Neill School of Public and Environmental Affairs</h3>
-                    <p class="location"> Indianapolis, IN</p>
-                </div>
-            </div>            <span class="date">Jul 2025 – Dec 2025</span>        </div>
-        <div class="role-item">
-            <p><i>Software Developer, Data & AI</i> <span class="role-date">Jul 2025 – Dec 2025</span></p>
-            <ul>
-                <li>
-                    Designed and deployed <a href="https://toxwatch.oneill.indiana.edu/" target="_blank" rel="noopener noreferrer" class="resume-inline-link">Indiana Toxicity Watch</a>, an interactive data platform mapping toxic chemical risks across 90+ counties to support evidence-based environmental policy and public health decisions
-                </li>
-                <li>Built and maintained multiple Power BI dashboards visualizing chemical release incidents, population exposure, and high-risk industrial zones.</li>
-                <li>Developed machine learning models to predict mortality and health impact to estimate pre-mature deaths and life years lost due to spills.</li>
-                <li>Collaborated with public health experts and environmentalists to translate data insights into actionable environmental risk mitigation strategies.</li>
-            </ul>
-        </div>
-    </div>
-
-    <div class="experience-item">
-        <div class="experience-header">
-            <div class="company-header">
-                <img src="assets/bd_logo.jpeg" alt="Becton Dickinson" class="company-logo">
-                <div class="company-info">
-                    <h3>Becton Dickinson</h3>
-                    <p class="location"> Bangalore, India</p>
-                </div>
-            </div>
-            <span class="date">May 2022 – Jun 2023</span>
-        </div>
-        
-        <div class="role-item">
-            <p><i>Data Science Intern</i> <span class="role-date">Jan 2023 – Jun 2023</span></p>
-            <ul>
-                <li>Engineered a customer engagement analytics platform for personalized product recommendations, leveraging machine learning for data-driven insights. Projected 15% lesser expenditure by focusing campaigns and events based on customer engagement levels and sales revenue boost of 20%.</li>
-                <li>Conducted rigorous data exploration, analysis, and validation to ensure data accuracy and reliability of more than 2 million records.</li>
-                <li>Streamlined data integration from 5+ sources to identify key performance indicators (KPIs) for effective customer segmentation and modeling.</li>
-                <li>Researched and implemented "Next Best Action" strategies to optimize business outcomes and enhance recommendation effectiveness.</li>
-            </ul>
-        </div>
-        
-        <div class="role-item">
-            <p><i>Software Development Engineer Intern</i> <span class="role-date">May 2022 – Jul 2022</span></p>
-            <ul>
-                <li>Designed and implemented a user-friendly portal enabling administrators to execute SQL queries for in-depth analysis of the formulary database, resulting in analysis results being delivered approximately 30% faster due to streamlined permissions.</li>
-                <li>Collaborated with cross-functional teams located across the USA and Chandigarh.</li>
-            </ul>
-        </div>
-    </div>
-</section>
-
-        <section id="projects" class="resume-section">
-            <h2>PROJECTS</h2>
-            <div class="projects-grid">
-                <div class="project-card" *ngFor="let project of projects">
-                    <a [href]="project.url" target="_blank" class="project-card-link">
-                        <div class="project-card-content">
-                            <h3 class="project-name">{{ project.name }}</h3>
-                            <span class="project-year">{{ project.year }}</span>
-                        </div>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <section id="publications" class="resume-section">
-            <h2>PUBLICATIONS</h2>
-            <p>
-                "Predicting Cardiovascular Disease (CVD) Risk Over Time Utilising Multifaceted Health and Lifestyle Parameters", International Journal of Science and Research, 2023
-                <a href="https://www.ijsr.net/getabstract.php?paperid=SR23911102627" target="_blank" class="publication-link" title="View Publication">
-                    <i class="material-icons">open_in_new</i>
-                </a>
-            </p>
-        </section>
-
-        <section id="awards" class="resume-section">
-            <h2>AWARDS</h2>
-            <ul>
-                <li *ngFor="let award of awards">
-                    <span class="edu-grade">{{ award.name }}</span> - {{ award.description }}
-                </li>
-            </ul>
-        </section>
-    </div>
-</div>
-
-<div class="pdf-modal" *ngIf="showTranscript">
-    <div class="pdf-modal-content">
-        <button class="close-button" (click)="closeTranscript()">✕</button>
-        <iframe [src]="showTranscript" frameborder="0"></iframe>
-    </div>
+  </div>
 </div>

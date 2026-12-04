@@ -1,69 +1,238 @@
-/* Global theme variables and base styles */
 :root {
-  /* Dark theme (default) variables */
-  --bg: #121212;
-  --surface: rgba(10,14,23,0.6);
-  --text: #e0e0e0;
-  --muted: #9aa4b2;
-  --primary: #0ea5a4;
-  --accent: #7c3aed;
-  --card-bg: rgba(255,255,255,0.03);
-  --card-border: rgba(255,255,255,0.05);
-  --panel-bg: #252525;
-  --panel-border: rgba(255,255,255,0.04);
-  --tag-bg: rgba(255,255,255,0.04);
-  --canvas-line: rgba(255,255,255,0.18);
-  --canvas-dot: rgba(255,255,255,0.9);
-  --primary-bg: rgba(14,165,164,0.1);
-  --accent-bg: rgba(124,58,237,0.1);
-  --cta-bg: #000;
-  /* window control dots (e.g. terminal header) */
-  --control-red: #ff5f56;
-  --control-yellow: #ffbd2e;
-  --control-green: #27ca3f;
-  --accent-gold: #ffd700;
-  --danger: #e74c3c;
+  color-scheme: dark;
+  --bg: #101315;
+  --surface: #171c1f;
+  --raised: #20272b;
+  --text: #f4f4ec;
+  --muted: #b3bcbc;
+  --soft: #919fa1;
+  --line: #354044;
+  --primary: #7ce1cf;
+  --tint: #203936;
+  --accent: #c9b1ff;
+  --gold: #efc786;
+  --error: #ff9e9a;
+  --button: #8be4cf;
+  --ink: #10241e;
+  --mono: ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --sans: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
 }
-
-/* Light theme variables */
-[data-theme="light"] {
-  --bg: #f5f5f7;
-  --surface: rgba(255,255,255,0.95);
-  --text: #1d1d1f;
-  --muted: #6c7280;
-  --primary: #0ea5a4;
-  --accent: #7c3aed;
-  --card-bg: rgba(0,0,0,0.02);
-  --card-border: rgba(0,0,0,0.08);
-  --panel-bg: #ffffff;
-  --panel-border: rgba(0,0,0,0.08);
-  --tag-bg: rgba(0,0,0,0.05);
-  --canvas-line: rgba(0,0,0,0.1);
-  --canvas-dot: rgba(30,30,30,0.7);
-  --primary-bg: rgba(14,165,164,0.08);
-  --accent-bg: rgba(124,58,237,0.08);
-  --cta-bg: #ffffff;
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f8f8f2;
+  --surface: #fffefa;
+  --raised: #efefe8;
+  --text: #182224;
+  --muted: #475757;
+  --soft: #586968;
+  --line: #c7ceca;
+  --primary: #09685e;
+  --tint: #d7eee7;
+  --accent: #6744a1;
+  --gold: #835600;
+  --error: #ab2f28;
+  --button: #145e53;
+  --ink: #fffefa;
 }
-
-
-/* You can add global styles to this file, and also import other style files */
+* {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 1rem;
+}
 body {
-  font-family: "Funnel Sans", serif; /* Set default font */
-  background-color: var(--bg);
+  margin: 0;
+  background: var(--bg);
   color: var(--text);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  font: 1rem/1.6 var(--sans);
+  -webkit-font-smoothing: antialiased;
 }
-
-html, body { height: 100%; }
-
-#favicon {
-  border-radius: 50%;
+body:has(dialog[open]) {
   overflow: hidden;
 }
-
-/* Background canvas styles and stacking */
-#bg-canvas-container { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-#bg-canvas { display: block; width: 100%; height: 100%; }
-
-/* ensure app content renders above the animated background */
-app-root { position: relative; z-index: 1; display: block; }
+h1,
+h2,
+h3,
+p,
+figure,
+dl,
+dd {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+a {
+  color: var(--primary);
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+button,
+input,
+textarea {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+  color: inherit;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+button,
+a,
+input,
+textarea,
+summary {
+  touch-action: manipulation;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 4px;
+}
+::selection {
+  background: var(--primary);
+  color: var(--bg);
+}
+img,
+video {
+  max-width: 100%;
+  display: block;
+}
+svg {
+  display: block;
+}
+button {
+  background: transparent;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.shell {
+  width: min(1184px, calc(100% - clamp(32px, 9vw, 120px)));
+  margin-inline: auto;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  color: var(--primary);
+  font: 600 0.72rem/1.5 var(--mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.eyebrow::before {
+  content: '';
+  width: 22px;
+  height: 2px;
+  background: currentColor;
+}
+.page-intro {
+  padding-block: clamp(2.4rem, 6vw, 5rem) 2.2rem;
+}
+.page-intro h1 {
+  font-size: clamp(2.9rem, 6vw, 5.6rem);
+  margin: 0.8rem 0 1rem;
+}
+.lede {
+  color: var(--muted);
+  font-size: clamp(1rem, 1.6vw, 1.15rem);
+  max-width: 62ch;
+}
+.action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 46px;
+  padding: 0.6rem 1.1rem;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  font-size: 0.92rem;
+  font-weight: 650;
+  line-height: 1.3;
+  background: var(--surface);
+  color: var(--text);
+  text-decoration: none;
+}
+.action.primary {
+  background: var(--button);
+  border-color: var(--button);
+  color: var(--ink);
+}
+.action:hover {
+  border-color: var(--primary);
+  text-decoration: none;
+  filter: brightness(1.07);
+}
+.meta {
+  font: 0.75rem/1.5 var(--mono);
+  color: var(--soft);
+}
+.link-arrow {
+  font-weight: 600;
+}
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tag-list span {
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 0.18rem 0.5rem;
+  font: 0.72rem/1.5 var(--mono);
+  border-radius: 4px;
+}
+.sr-only {
+  position: absolute;
+  overflow: hidden;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  white-space: nowrap;
+}
+dialog {
+  background: var(--surface);
+  color: var(--text);
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 24px 100px #0006;
+  max-height: 85svh;
+  overscroll-behavior: contain;
+}
+dialog::backdrop {
+  background: #070c10be;
+}
+.close-btn {
+  display: grid;
+  place-items: center;
+  flex: none;
+  min-width: 42px;
+  height: 42px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  font-size: 1.4rem;
+}
+.close-btn:hover {
+  background: var(--raised);
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

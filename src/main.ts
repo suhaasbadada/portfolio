@@ -1,7 +1,10 @@
 import { platformBrowserDynamic } from '@angular/platform-browser-dynamic';
-import { AppModule } from './app/app.module';
+import { PortfolioModule } from './app/portfolio.module';
+import { startHostedAnalytics } from './app/firebase.app.config';
 
-platformBrowserDynamic().bootstrapModule(AppModule, {
-  ngZoneEventCoalescing: true,
-})
-  .catch(err => console.error(err));
+platformBrowserDynamic()
+  .bootstrapModule(PortfolioModule, {
+    ngZoneEventCoalescing: true,
+  })
+  .then(() => startHostedAnalytics())
+  .catch((err) => console.error(err));

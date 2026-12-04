@@ -1,128 +1,60 @@
-.tag {
-    display: flex;
-    justify-content: center; 
-    align-items: center; 
-    background-color: var(--tag-bg);
-    color: var(--text);
-    padding: 4px 8px;
-    border-radius: 10px;
-    font-size: 0.8rem;
+article {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 118px;
+  gap: clamp(1rem, 3vw, 3rem);
+  border-top: 1px solid var(--line);
+  padding: 1.45rem 0;
 }
-
-.card {
-    transition: transform 0.28s ease, box-shadow 0.28s ease;
+.index {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 5px;
 }
-
-/* .card.shadow {
-    box-shadow: 8px 8px 16px rgba(0, 0, 0, 0.2), 
-                -8px -8px 16px rgba(255, 255, 255, 0.05);
-} */
-
-/* translucent frosted project card */
-.project-card {
-    /* fixed width but flexible height so content isn't clipped */
-    width: 350px;
-    min-height: 230px;
-    border-radius: 12px;
-    position: relative;
-    overflow: visible; /* allow content to flow if it needs more space */
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
-    backdrop-filter: blur(6px) saturate(120%);
-    -webkit-backdrop-filter: blur(6px) saturate(120%);
-    box-shadow: 0 6px 22px rgba(2,6,23,0.6);
-    box-sizing: border-box;
-    flex: 0 0 350px; /* fixed width in flex containers */
+h2 {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  margin: 0.3rem 0 0.55rem;
 }
-
-.project-card::after {
-    /* faint gradient tint to match CTA but very subtle */
-    content: '';
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    opacity: 0.055;
-    mix-blend-mode: screen;
+h2 a {
+  color: var(--text);
 }
-
-.project-card-body {
-    padding: 18px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
+p {
+  color: var(--muted);
+  max-width: 67ch;
 }
-.project-card-title {
-    color: var(--text);
-    font-size: 1.05rem;
-    margin: 0;
-    /* Add gradient text with higher opacity for better visibility */
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    opacity: 1; /* Increased from 0.9 to 1 for maximum visibility */
-    font-weight: 600; /* Slightly bolder to enhance the color */
+.meta span {
+  color: var(--primary);
+  margin: 0 0.25rem;
 }
-.project-card-text { color: var(--muted); font-size: 0.9rem; flex: 1 1 auto; overflow-wrap: anywhere; }
-.project-card-footer { background: transparent; border-top: none; padding: 12px 10px; flex-shrink: 0; }
-.project-card-year { position: absolute; top: 10px; right: 12px; color: var(--muted); font-size: .85rem; }
-
-.project-card.shadow:hover {
-    transform: translateY(-6px);
-    box-shadow: 0 18px 40px rgba(12,34,52,0.5), 0 6px 18px rgba(14,165,164,0.06);
+.row-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: center;
+  gap: 0.65rem;
+  font-size: 0.84rem;
 }
-
-/* Responsive: allow cards to be full-width on smaller viewports */
-@media (max-width: 900px) {
-    .project-card {
-        width: 100% !important;
-        height: auto !important;
-        flex: 0 0 auto !important;
-        min-height: 160px;
-    }
+.row-actions .action {
+  min-height: 40px;
 }
-
-.project-card-title {
-    color: var(--text);
-    font-size: 1.05rem;
-    margin: 0;
-    display: flex;
+.row-actions a + a {
+  color: var(--muted);
+}
+@media (max-width: 600px) {
+  article {
+    grid-template-columns: 1fr;
+    gap: 0.85rem;
+  }
+  .index {
+    display: none;
+  }
+  .row-actions {
+    flex-direction: row;
     align-items: center;
-    justify-content: center;
-    gap: 4px;
-}
-
-.project-card-title i {
-    background: linear-gradient(90deg, var(--primary), var(--accent));
-    -webkit-background-clip: text;
-    background-clip: text;
-    -webkit-text-fill-color: transparent;
-    color: transparent;
-    opacity: 0.95;
-    /* font-weight: 600; */
-}
-
-.project-title-link {
-    text-decoration: none;
-    display: inline-flex;
-    align-items: center;
-}
-
-.project-title-link i {
-    text-decoration: underline;
-    text-decoration-thickness: 1.5px;
-    text-underline-offset: 3px;
-}
-
-.project-title-link:hover i {
-    opacity: 0.8;
-}
-
-.crown-emoji {
-    filter: none !important;
-    background: none !important;
-    -webkit-text-fill-color: initial !important;
-    color: initial !important;
+    justify-content: start;
+    gap: 1.1rem;
+  }
 }
