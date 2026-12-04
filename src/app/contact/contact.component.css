@@ -58,6 +58,7 @@ small {
 }
 form button {
   margin-top: 1rem;
+  min-width: 9rem;
 }
 form button:disabled {
   opacity: 0.7;

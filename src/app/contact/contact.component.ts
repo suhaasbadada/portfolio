@@ -40,6 +40,9 @@ export class ContactComponent implements OnDestroy {
     message: ['', [Validators.required, Validators.pattern(/\S/)]],
   });
   state: 'idle' | 'sending' | 'success' | 'error' = 'idle';
+  startNewDraft(): void {
+    if (this.state === 'success') this.state = 'idle';
+  }
   error(key: 'name' | 'email' | 'message'): boolean {
     const field = this.form.controls[key];
     return field.touched && field.invalid;
