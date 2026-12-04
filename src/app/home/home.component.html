@@ -11,8 +11,8 @@
         into text without sending audio to the cloud.
       </p>
       <div class="actions">
-        <a class="action primary" [routerLink]="[]" fragment="selected-work">View selected work ↓</a
-        ><a routerLink="/resume">My résumé →</a>
+        <a class="action primary" [routerLink]="[]" fragment="selected-work">View selected work</a
+        ><a routerLink="/resume">My résumé</a>
       </div>
     </div>
     <div class="graph" role="group" aria-label="Interactive project graph">
@@ -107,13 +107,13 @@
         }
       </div>
       <div class="graph-footer">
-        <p class="graph-caption" [title]="caption"><span aria-hidden="true">↳</span> {{ caption }}</p>
+        <p class="graph-caption" [title]="caption">{{ caption }}</p>
         <div class="graph-pager" role="group" aria-label="Browse project nodes">
           <button type="button" aria-label="Previous projects" (click)="turn(-1)" [disabled]="pages() === 1">
-            ←
+            Prev
           </button>
           <button type="button" aria-label="Next projects" (click)="turn(1)" [disabled]="pages() === 1">
-            →
+            Next
           </button>
         </div>
       </div>
@@ -125,7 +125,7 @@
   <section id="selected-work" class="selected" tabindex="-1" aria-labelledby="work-heading">
     <div class="section-head">
       <h2 id="work-heading">Selected work</h2>
-      <a routerLink="/portfolio">All {{ count }} projects →</a>
+      <a routerLink="/portfolio">All {{ count }} projects</a>
     </div>
     <article class="release">
       <div class="release-copy">
@@ -141,8 +141,8 @@
             [queryParams]="{ project: 'mintwakeword' }"
             queryParamsHandling="merge"
             [state]="{ homeDetail: true }"
-            >Project details →</a
-          ><a href="https://suhaasbadada.github.io/mintwakeword/">Try a wake word ↗</a>
+            >Project details</a
+          ><a href="https://suhaasbadada.github.io/mintwakeword/">Try a wake word</a>
         </div>
       </div>
       <figure class="wake-example">
@@ -159,8 +159,8 @@
           stays on your Mac.
         </p>
         <div class="feature-links">
-          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">See the app →</a
-          ><a href="https://github.com/suhaasbadada/handsfree">Source code ↗</a>
+          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">See the app</a
+          ><a href="https://github.com/suhaasbadada/handsfree">Source code</a>
         </div>
       </div>
       <a
@@ -203,8 +203,8 @@
             </h3>
             <p>{{ p.summary }}</p>
             <div class="feature-links">
-              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details →</a
-              ><a [href]="p.url">Visit site ↗</a>
+              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details</a
+              ><a [href]="p.url">Visit site</a>
             </div>
           </div>
         </article>

@@ -13,9 +13,9 @@
     </div>
     <h2 id="detail-title">{{ project.name }}</h2>
     <div class="links">
-      <a class="action primary" [href]="project.url">{{ linkLabel(project) }} ↗</a>
+      <a class="action primary" [href]="project.url">{{ linkLabel(project) }}</a>
       @if (project.source) {
-        <a class="source-link" [href]="project.source">Source code ↗</a>
+        <a class="source-link" [href]="project.source">Source code</a>
       }
     </div>
     <p class="summary">{{ project.summary }}</p>
@@ -47,8 +47,8 @@
           >
           @if (project.pictures.length > 1) {
             <div>
-              <button aria-label="Previous image" (click)="step(-1)">←</button
-              ><button aria-label="Next image" (click)="step(1)">→</button>
+              <button aria-label="Previous image" (click)="step(-1)">Prev</button
+              ><button aria-label="Next image" (click)="step(1)">Next</button>
             </div>
           }
         </figcaption>

@@ -204,10 +204,6 @@ li:last-child::before {
   font-weight: 560;
   line-height: 1.25;
 }
-.arrow {
-  margin-left: auto;
-  color: var(--pin);
-}
 .project-node:hover,
 .project-node:focus-visible,
 summary:hover {
