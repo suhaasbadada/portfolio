@@ -76,13 +76,34 @@
     </form>
     <aside>
       <p class="eyebrow">Other ways to reach me</p>
-      <div class="email-card">
+      <div>
         <h2>Email</h2>
-        <a class="email-link" [href]="'mailto:' + emailAddress">
+        <div class="email-row">
           <span class="address">{{ emailParts[0] }}<wbr />&#64;{{ emailParts[1] }}</span>
-          <span class="compose">Open email app ↗</span>
-        </a>
-        <button type="button" class="copy-email" (click)="copyEmail()">Copy address</button>
+          <a
+            class="email-icon"
+            [href]="'mailto:' + emailAddress"
+            aria-label="Compose email"
+            title="Compose email"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m4 7 8 6 8-6" />
+            </svg>
+          </a>
+          <button
+            class="email-icon"
+            type="button"
+            (click)="copyEmail()"
+            aria-label="Copy email address"
+            title="Copy email address"
+          >
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="8" y="8" width="12" height="13" rx="2" />
+              <path d="M15 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3" />
+            </svg>
+          </button>
+        </div>
         <p class="copy-status" role="status">{{ copyStatus }}</p>
       </div>
       <div>
