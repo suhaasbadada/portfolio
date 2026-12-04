@@ -50,11 +50,12 @@ export class HomeComponent {
       ? this.featured.flatMap((slug) => projects.filter((p) => p.slug === slug))
       : projects.filter((p) => branch === 'all' || branch === String(p.year) || branch === p.category);
   });
-  // These are junctions in the mesh. Each label and its incident edges share one endpoint.
+  // Each route runs from the portrait through a mesh junction to the project label.
   readonly slots = [
     {
       x: 24,
       y: 22,
+      via: [39, 32],
       neighbors: [
         [12, 40],
         [39, 7],
@@ -63,8 +64,8 @@ export class HomeComponent {
     {
       x: 76,
       y: 27,
+      via: [57, 24],
       neighbors: [
-        [51, 16],
         [93, 12],
         [90, 43],
       ],
@@ -72,14 +73,13 @@ export class HomeComponent {
     {
       x: 22,
       y: 75,
-      neighbors: [
-        [10, 92],
-        [32, 52],
-      ],
+      via: [32, 52],
+      neighbors: [[10, 92]],
     },
     {
       x: 76,
       y: 81,
+      via: [63, 58],
       neighbors: [
         [61, 91],
         [91, 60],
@@ -122,16 +122,16 @@ export class HomeComponent {
       });
   }
   active: string | null = null;
-  browse(value: string): void {
-    this.updateGraph(value, 1);
+  async browse(value: string, network: HTMLElement): Promise<void> {
+    if (await this.updateGraph(value, 1)) network.focus({ preventScroll: true });
   }
   turn(direction: number): void {
     if (this.pages() < 2) return;
-    this.updateGraph(this.branch(), 1 + ((this.page() - 1 + direction + this.pages()) % this.pages()));
+    void this.updateGraph(this.branch(), 1 + ((this.page() - 1 + direction + this.pages()) % this.pages()));
   }
-  private updateGraph(branch: string, page: number): void {
+  private updateGraph(branch: string, page: number): Promise<boolean> {
     this.active = null;
-    void this.router.navigate([], {
+    return this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { orbit: branch === 'featured' ? null : branch, page: page === 1 ? null : page },
       queryParamsHandling: 'merge',

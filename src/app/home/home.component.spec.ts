@@ -52,11 +52,14 @@ describe('Homepage project graph', () => {
     expect(home.querySelector('#open-shop-management-system')).not.toBeNull();
     const change = nextNavigation();
     const select = home.querySelector<HTMLSelectElement>('#orbit-view')!;
+    select.focus();
     select.value = '2024';
     select.dispatchEvent(new Event('change'));
     await change;
+    await harness.fixture.whenStable();
     harness.detectChanges();
     expect(home.querySelectorAll('.node').length).toBe(1);
+    expect(document.activeElement).toBe(home.querySelector('.network'));
     expect(height()).toBe(startingHeight);
   });
 });
