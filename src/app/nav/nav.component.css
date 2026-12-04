@@ -161,6 +161,15 @@ dialog {
   font: 0.72rem var(--mono);
   color: var(--soft);
 }
+:host-context([data-theme='light']) .query input::placeholder { color: var(--soft); opacity: 1; }
+:host-context([data-theme='light']) #command-list button:hover:not([aria-selected='true']) {
+  background: #f0f3ef;
+  color: var(--text);
+}
+:host-context([data-theme='light']) #command-list [aria-selected='true'] {
+  box-shadow: inset 3px 0 var(--primary);
+  font-weight: 600;
+}
 .hints {
   padding-top: 0.85rem;
   border-top: 1px solid var(--line);
