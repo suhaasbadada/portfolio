@@ -1,5 +1,8 @@
 <header class="shell bar">
-    <a class="brand frosted" routerLink="/home" aria-label="Suhaas Badada, home">Suhaas Badada</a>
+    <a class="brand frosted" routerLink="/home" aria-label="Suhaas Badada, home">
+      <span class="terminal-mark" aria-hidden="true">sb_</span>
+      <span class="name-slot" aria-hidden="true"><span class="typed-name">Suhaas Badada</span></span>
+    </a>
     <nav aria-label="Main navigation">
       @for (p of pages; track p.path) {
         <a
