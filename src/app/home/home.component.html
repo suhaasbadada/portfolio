@@ -20,7 +20,7 @@
         <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects</span
         ><button
           type="button"
-          (click)="motion.toggle(); pointer = null"
+          (click)="motion.toggle()"
           [attr.aria-pressed]="motion.paused()"
           aria-label="Pause graph motion"
         >
@@ -47,11 +47,11 @@
           >{{ start() + 1 }}–{{ start() + nodes().length }} of {{ matches().length }}</span
         >
       </div>
-      <div class="network" (pointermove)="trace($event)" (pointerleave)="pointer = null">
+      <div class="network">
         <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           <g class="mesh">
             <path
-              d="M0 41 L12 40 24 22 39 7 51 16 76 27 93 12 100 18 M0 86 L10 92 22 75 32 52 12 40 M51 16 L50 50 32 52 47 84 61 91 76 81 91 60 100 67 M76 27 L90 43 91 60 M93 12 L90 43 M10 92 L18 100 M47 84 L42 100 M76 81 L89 100"
+              d="M0 41 L12 40 32 52 50 50 51 16 39 7 M0 86 L10 92 18 100 M32 52 L47 84 61 91 M47 84 L42 100 M100 18 L93 12 90 43 91 60 100 67"
             />
             @for (
               p of [
@@ -71,24 +71,21 @@
               <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r=".6" />
             }
           </g>
-          @for (n of nodes(); track n.slug; let i = $index) {
-            <g [style.color]="n.color" [class.hot]="active === n.slug">
-              <line class="edge" x1="50" y1="50" [attr.x2]="n.x" [attr.y2]="n.y" />
-              <line
-                class="packet"
-                x1="50"
-                y1="50"
-                [attr.x2]="n.x"
-                [attr.y2]="n.y"
-                pathLength="100"
-                [style.animation-delay.s]="-1.7 * i"
-              />
-            </g>
-          }
-          @if (pointer; as p) {
-            <g class="trace">
-              <line x1="50" y1="50" [attr.x2]="p.x" [attr.y2]="p.y" />
-              <circle [attr.cx]="p.x" [attr.cy]="p.y" r=".8" />
+          @for (slot of slots; track $index; let i = $index) {
+            @let project = nodes().at(i);
+            <g
+              class="junction"
+              [class.occupied]="!!project"
+              [class.hot]="project && active === project.slug"
+              [style.color]="project?.color"
+              [style.animation-delay.s]="-1.2 * i"
+            >
+              @for (neighbor of slot.neighbors; track $index) {
+                <line [attr.x1]="neighbor[0]" [attr.y1]="neighbor[1]" [attr.x2]="slot.x" [attr.y2]="slot.y" />
+              }
+              @if (!project) {
+                <circle [attr.cx]="slot.x" [attr.cy]="slot.y" r=".6" />
+              }
             </g>
           }
         </svg>
