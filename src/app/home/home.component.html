@@ -21,9 +21,9 @@
       </div>
       <div class="orbit-controls">
         <label for="orbit-view">Explore</label>
-        <select id="orbit-view" #orbit (change)="browse(orbit.value, network)">
-          <option value="featured" [selected]="branch() === 'featured'">Featured projects</option>
+        <select id="orbit-view" #orbit (change)="browse(orbit.value, viewport)">
           <option value="all" [selected]="branch() === 'all'">All {{ count }} projects</option>
+          <option value="featured" [selected]="branch() === 'featured'">Featured projects</option>
           <optgroup label="By year">
             @for (y of years; track y) {
               <option [value]="y" [selected]="branch() === y.toString()">{{ y }}</option>
@@ -35,87 +35,10 @@
             }
           </optgroup>
         </select>
-        <span class="meta" role="status"
-          >{{ start() + 1 }}–{{ start() + nodes().length }} of {{ matches().length }}</span
-        >
+        <span class="meta" role="status">{{ matches().length }} projects</span>
       </div>
-      <div class="network" #network tabindex="-1" role="group" aria-label="Projects in the selected view">
-        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <g class="mesh">
-            <path
-              d="M0 41 L12 40 32 52 39 32 39 7 51 16 57 24 M0 86 L10 92 18 100 M32 52 L47 84 61 91 M47 84 L42 100 M100 18 L93 12 90 43 91 60 100 67 M91 60 L63 58"
-            />
-            @for (
-              p of [
-                [12, 40],
-                [39, 7],
-                [51, 16],
-                [93, 12],
-                [10, 92],
-                [32, 52],
-                [47, 84],
-                [61, 91],
-                [91, 60],
-                [90, 43],
-              ];
-              track $index
-            ) {
-              <circle [attr.cx]="p[0]" [attr.cy]="p[1]" r=".6" />
-            }
-          </g>
-          @for (slot of slots; track $index; let i = $index) {
-            @let project = nodes().at(i);
-            <g class="mesh">
-              @for (neighbor of slot.neighbors; track $index) {
-                <line [attr.x1]="neighbor[0]" [attr.y1]="neighbor[1]" [attr.x2]="slot.x" [attr.y2]="slot.y" />
-              }
-            </g>
-            <g
-              class="junction"
-              [class.occupied]="!!project"
-              [class.hot]="project && active === project.slug"
-              [style.color]="project?.color"
-            >
-              <polyline [attr.points]="'50,50 ' + slot.via.join(',') + ' ' + slot.x + ',' + slot.y" />
-              <circle [attr.cx]="slot.via[0]" [attr.cy]="slot.via[1]" r=".55" />
-              @if (!project) {
-                <circle [attr.cx]="slot.x" [attr.cy]="slot.y" r=".6" />
-              }
-            </g>
-          }
-        </svg>
-        <img class="hub" src="assets/previews/suhaas.webp" alt="Suhaas Rao Badada" width="82" height="82" />
-        @for (n of nodes(); track n.slug) {
-          <a
-            class="node"
-            [style.left.%]="n.x"
-            [style.top.%]="n.y"
-            [style.--node]="n.color"
-            [id]="'open-' + n.slug"
-            [routerLink]="[]"
-            [queryParams]="{ project: n.slug }"
-            queryParamsHandling="merge"
-            [state]="{ homeDetail: true }"
-            aria-haspopup="dialog"
-            [attr.aria-label]="n.name + ', ' + n.year + ', ' + n.category"
-            (mouseenter)="active = n.slug"
-            (mouseleave)="active = null"
-            (focus)="active = n.slug"
-            (blur)="active = null"
-            >{{ n.label }}</a
-          >
-        }
-      </div>
-      <div class="graph-footer">
-        <p class="graph-caption" [title]="caption">{{ caption }}</p>
-        <div class="graph-pager" role="group" aria-label="Browse project nodes">
-          <button type="button" aria-label="Previous projects" (click)="turn(-1)" [disabled]="pages() === 1">
-            ←
-          </button>
-          <button type="button" aria-label="Next projects" (click)="turn(1)" [disabled]="pages() === 1">
-            →
-          </button>
-        </div>
+      <div #viewport tabindex="-1" class="viewport">
+        <app-project-explorer [projects]="matches()"></app-project-explorer>
       </div>
       @if (detail(); as p) {
         <app-project-modal [project]="p" (dismiss)="closeProject()"></app-project-modal>

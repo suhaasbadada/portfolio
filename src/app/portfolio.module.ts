@@ -5,6 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 import { AppComponent } from './app.component';
 import { NavComponent } from './nav/nav.component';
 import { HomeComponent } from './home/home.component';
+import { ProjectExplorerComponent } from './home/project-explorer.component';
 import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ProjectCardComponent } from './project-card/project-card.component';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
@@ -21,7 +22,13 @@ import { SocialLinksComponent } from './social-links.component';
     ProjectModalComponent,
     ContactComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, SocialLinksComponent],
+  imports: [
+    BrowserModule,
+    AppRoutingModule,
+    ReactiveFormsModule,
+    SocialLinksComponent,
+    ProjectExplorerComponent,
+  ],
   providers: [provideClientHydration(withEventReplay())],
   bootstrap: [AppComponent],
 })

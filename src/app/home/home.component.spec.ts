@@ -5,15 +5,16 @@ import { RouterTestingHarness } from '@angular/router/testing';
 import { filter, firstValueFrom } from 'rxjs';
 import { ProjectModalComponent } from '../project-modal/project-modal.component';
 import { HomeComponent } from './home.component';
+import { ProjectExplorerComponent } from './project-explorer.component';
 
 describe('Homepage project graph', () => {
   it('opens a node over the current homepage and restores its graph on close', async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterModule],
+      imports: [RouterModule, ProjectExplorerComponent],
       declarations: [HomeComponent, ProjectModalComponent],
       providers: [provideRouter([{ path: '', component: HomeComponent }]), provideLocationMocks()],
     }).compileComponents();
-    const harness = await RouterTestingHarness.create('/?orbit=all');
+    const harness = await RouterTestingHarness.create('/');
     const home = harness.routeNativeElement!;
     const height = () => home.querySelector('.graph')!.getBoundingClientRect().height;
     const startingHeight = height();
@@ -22,22 +23,36 @@ describe('Homepage project graph', () => {
     router.setUpLocationChangeListener();
     const nextNavigation = () =>
       firstValueFrom(router.events.pipe(filter((e) => e instanceof NavigationEnd)));
-    const seen = new Set<string>();
-    for (let i = 0; i < 5; i++) {
-      const nodes = home.querySelectorAll<HTMLAnchorElement>('.node');
-      expect(nodes.length).toBeLessThanOrEqual(4);
-      nodes.forEach((node) => seen.add(node.id));
-      expect(height()).toBe(startingHeight);
-      if (i < 4) {
-        const move = nextNavigation();
-        home.querySelector<HTMLButtonElement>('[aria-label="Next projects"]')!.click();
-        await move;
-        harness.detectChanges();
-      }
-    }
-    expect(seen.size).toBe(19);
+    expect(new Set(Array.from(home.querySelectorAll('.node'), (n) => n.id)).size).toBe(19);
+    expect(home.querySelector('[aria-label="Next projects"]')).toBeNull();
+    const plot = home.querySelector<SVGSVGElement>('.network')!;
+    const initial = plot.viewBox.baseVal.width;
+    const settle = async () => {
+      await new Promise<void>((resolve) => {
+        const frame = () => {
+          harness.detectChanges();
+          if (performance.now() - start >= 200) resolve();
+          else requestAnimationFrame(frame);
+        };
+        const start = performance.now();
+        frame();
+      });
+    };
+    home.querySelector<HTMLButtonElement>('[aria-label="Zoom in"]')!.click();
+    await settle();
+    expect(plot.viewBox.baseVal.width).toBeLessThan(initial);
+    const x = plot.viewBox.baseVal.x;
+    plot.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', bubbles: true }));
+    harness.detectChanges();
+    expect(plot.viewBox.baseVal.x).toBeGreaterThan(x);
+    home.querySelector<HTMLButtonElement>('[aria-label="Fit all visible projects"]')!.click();
+    await settle();
+    expect(plot.viewBox.baseVal.width).toBe(initial);
+    expect(height()).toBe(startingHeight);
     const open = nextNavigation();
-    home.querySelector<HTMLAnchorElement>('#open-shop-management-system')!.click();
+    home
+      .querySelector('#open-shop-management-system')!
+      .dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
     await open;
     harness.detectChanges();
     expect(router.parseUrl(router.url).root.children['primary']?.segments.length ?? 0).toBe(0);
@@ -47,7 +62,7 @@ describe('Homepage project graph', () => {
     home.querySelector<HTMLButtonElement>('dialog .close-btn')!.click();
     await close;
     harness.detectChanges();
-    expect(router.url).toBe('/?orbit=all&page=5');
+    expect(router.url).toBe('/');
     expect(home.querySelector('dialog')).toBeNull();
     expect(home.querySelector('#open-shop-management-system')).not.toBeNull();
     const change = nextNavigation();
@@ -59,7 +74,7 @@ describe('Homepage project graph', () => {
     await harness.fixture.whenStable();
     harness.detectChanges();
     expect(home.querySelectorAll('.node').length).toBe(1);
-    expect(document.activeElement).toBe(home.querySelector('.network'));
+    expect(document.activeElement).toBe(home.querySelector('.viewport'));
     expect(height()).toBe(startingHeight);
   });
 });

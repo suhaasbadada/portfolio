@@ -1,0 +1,86 @@
+<svg
+  class="network"
+  #plot
+  [attr.viewBox]="viewBox"
+  tabindex="0"
+  role="group"
+  aria-label="Zoomable project graph"
+  aria-describedby="map-help"
+  (keydown)="key($event)"
+  (pointerdown)="pointerDown($event)"
+  (pointermove)="pointerMove($event)"
+  (pointerup)="pointerEnd($event)"
+  (pointercancel)="pointerEnd($event)"
+  (pointerleave)="!plot.hasPointerCapture($event.pointerId) && pointerEnd($event)"
+>
+  <defs>
+    <clipPath id="portrait-circle"><circle cx="324" [attr.cy]="graph.height / 2" r="28" /></clipPath>
+  </defs>
+  @for (g of graph.groups; track g.category) {
+    <g [style.--node]="g.color">
+      <g class="wires" aria-hidden="true">
+        <path
+          [attr.d]="
+            'M324 ' +
+            graph.height / 2 +
+            ' L' +
+            g.spine +
+            ' ' +
+            g.mid +
+            ' M' +
+            g.spine +
+            ' ' +
+            g.nodes[0].y +
+            ' V' +
+            g.nodes[g.nodes.length - 1].y
+          "
+        />
+        @for (n of g.nodes; track n.p.slug) {
+          <path [attr.d]="'M' + g.spine + ' ' + n.y + ' H' + g.end" />
+        }
+        <circle [attr.cx]="g.spine" [attr.cy]="g.mid" r="3" />
+      </g>
+      <text class="category" [attr.x]="g.x + 8" [attr.y]="g.y">{{ g.category }}</text>
+      @for (n of g.nodes; track n.p.slug) {
+        <a
+          class="node"
+          [id]="'open-' + n.p.slug"
+          [routerLink]="[]"
+          [queryParams]="{ project: n.p.slug, page: null }"
+          queryParamsHandling="merge"
+          [state]="{ homeDetail: true }"
+          tabindex="0"
+          aria-haspopup="dialog"
+          [attr.aria-label]="n.p.name + ', ' + n.p.year + ', ' + g.category"
+          (focus)="reveal(n.x + 112, n.y)"
+        >
+          <rect [attr.x]="n.x" [attr.y]="n.y - 14" width="224" height="28" rx="14" />
+          <circle [attr.cx]="n.x + 12" [attr.cy]="n.y" r="3" />
+          <text [attr.x]="n.x + 22" [attr.y]="n.y + 4.5">{{ n.p.name }}</text>
+        </a>
+      }
+    </g>
+  }
+  <circle cx="324" [attr.cy]="graph.height / 2" r="30" class="portrait-ring" />
+  <image
+    href="assets/previews/suhaas.webp"
+    x="296"
+    [attr.y]="graph.height / 2 - 28"
+    width="56"
+    height="56"
+    clip-path="url(#portrait-circle)"
+    aria-label="Suhaas Rao Badada"
+  />
+</svg>
+<div class="tools">
+  <span id="map-help">Drag to pan · Pinch or scroll to zoom</span>
+  <div role="group" aria-label="Map controls">
+    <button type="button" aria-label="Zoom out" (click)="zoomBy(1 / 1.5)" [disabled]="camera.zoom <= 1">
+      −
+    </button>
+    <button type="button" aria-label="Zoom in" (click)="zoomBy(1.5)" [disabled]="camera.zoom >= maxZoom">
+      +
+    </button>
+    <button type="button" aria-label="Fit all visible projects" (click)="fit()">Fit</button>
+  </div>
+</div>
