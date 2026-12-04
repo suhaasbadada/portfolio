@@ -147,26 +147,6 @@ dt {
   display: inline-block;
   color: var(--muted);
 }
-.employer {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.employer .org-mark {
-  margin: 0;
-}
-.internship {
-  margin: 1rem 0 0 0.5rem;
-  padding-left: 1rem;
-  border-left: 2px solid var(--line);
-}
-.internship h4 {
-  margin: 0;
-  font-size: 1.1rem;
-}
-.internship .date {
-  margin: 0.2rem 0 0.4rem;
-}
 .record .grade {
   display: inline-block;
   padding: 0.12rem 0.55rem;
@@ -190,8 +170,6 @@ dt {
 .record article > .grade { grid-area: 2 / 3; justify-self: end; margin: 0; }
 #education article > .date { grid-row: 1; }
 .record article > :is(ul, p:not(.date,.org,.degree), a) { grid-column: 2 / -1; margin-top: .7rem; }
-.internship { display: grid; grid-template-columns: 1fr auto; gap: .3rem .8rem; }
-.internship > p:not(.date) { grid-column: 1 / -1; }
 .record .highlights { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 0 0 1rem; padding: 0; list-style: none; }
 .record .highlights li { margin: 0; }
 .highlights a { text-decoration: underline; text-underline-offset: .18em; }
@@ -201,5 +179,4 @@ dt {
   .record article > .date, #education article > .date { grid-area: 3 / 2; text-align: start; }
   .record article > .grade { grid-area: 4 / 2; justify-self: start; margin-top: .3rem; }
   .record article > :is(ul, p:not(.date,.org,.degree), a) { grid-column: 1 / -1; }
-  .internship { grid-template-columns: 1fr; }
 }
