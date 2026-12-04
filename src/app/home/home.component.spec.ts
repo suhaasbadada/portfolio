@@ -11,8 +11,8 @@ import { ProjectTitleComponent } from '../project-title.component';
 describe('Homepage project graph', () => {
   it('opens a node over the current homepage and restores its graph on close', async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterModule, ProjectExplorerComponent, ProjectTitleComponent],
-      declarations: [HomeComponent, ProjectModalComponent],
+      imports: [RouterModule, ProjectExplorerComponent, ProjectTitleComponent, ProjectModalComponent],
+      declarations: [HomeComponent],
       providers: [provideRouter([{ path: '', component: HomeComponent }]), provideLocationMocks()],
     }).compileComponents();
     const harness = await RouterTestingHarness.create('/');

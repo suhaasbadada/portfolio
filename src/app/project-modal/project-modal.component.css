@@ -71,3 +71,12 @@ figcaption button:hover {
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+:host-context([data-theme='light']) dialog.frosted {
+  background: #fffefa;
+  color: #182224;
+  border-color: #a5b5ae;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+:host-context([data-theme='light']) .media { background: #eef1ed; }
+:host-context([data-theme='light']) figcaption { background: #f3f5f0; }

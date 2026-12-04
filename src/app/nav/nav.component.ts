@@ -57,7 +57,7 @@ export class NavComponent {
   @ViewChild('search') input!: ElementRef<HTMLInputElement>;
   readonly pages = [
     { title: 'Home', path: '/home' },
-    { title: 'Work', path: '/portfolio' },
+    { title: 'Projects', path: '/portfolio' },
     { title: 'Résumé', path: '/resume' },
     { title: 'Contact', path: '/contact' },
   ];

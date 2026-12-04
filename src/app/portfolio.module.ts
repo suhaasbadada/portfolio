@@ -20,10 +20,10 @@ import { SocialLinksComponent } from './social-links.component';
     HomeComponent,
     PortfolioComponent,
     ProjectCardComponent,
-    ProjectModalComponent,
     ContactComponent,
   ],
   imports: [
+    ProjectModalComponent,
     ProjectTitleComponent,
     BrowserModule,
     AppRoutingModule,
