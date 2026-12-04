@@ -3,7 +3,6 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { Location } from '@angular/common';
 import { Category } from '../_models/Project';
-import { GraphMotion } from '../services/graph-motion.service';
 import { categories, selectedWork, projects } from '../projects';
 @Component({
   selector: 'app-home',
@@ -142,5 +141,4 @@ export class HomeComponent {
     const p = this.nodes().find((n) => n.slug === this.active);
     return p ? `${p.name} · ${p.year} · ${p.category}` : 'Pick a node to open a project.';
   }
-  readonly motion = inject(GraphMotion);
 }

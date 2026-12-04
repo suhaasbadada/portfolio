@@ -104,7 +104,16 @@
             </svg>
           </button>
         </div>
-        <p class="copy-status" role="status">{{ copyStatus }}</p>
+        <p class="copy-status" role="status" [class.sr-only]="copyState !== 'error'">
+          @switch (copyState) {
+            @case ('copied') {
+              Email address copied.
+            }
+            @case ('error') {
+              Select the address above to copy it manually.
+            }
+          }
+        </p>
       </div>
       <div>
         <h2>Schedule a call</h2>
