@@ -9,6 +9,7 @@ import { PortfolioComponent } from './portfolio/portfolio.component';
 import { ProjectCardComponent } from './project-card/project-card.component';
 import { ProjectModalComponent } from './project-modal/project-modal.component';
 import { ContactComponent } from './contact/contact.component';
+import { SocialLinksComponent } from './social-links.component';
 
 @NgModule({
   declarations: [
@@ -20,7 +21,7 @@ import { ContactComponent } from './contact/contact.component';
     ProjectModalComponent,
     ContactComponent,
   ],
-  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule],
+  imports: [BrowserModule, AppRoutingModule, ReactiveFormsModule, SocialLinksComponent],
   providers: [provideClientHydration(withEventReplay())],
   bootstrap: [AppComponent],
 })

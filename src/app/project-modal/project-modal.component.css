@@ -62,8 +62,14 @@ figcaption button {
   font: 1rem var(--sans);
 }
 .links {
-  margin-top: 1.2rem;
+  margin-top: 0.8rem;
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 0.6rem;
+  gap: 1rem;
+}
+.source-link {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  padding-block: 0.6rem;
 }
