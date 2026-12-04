@@ -15,17 +15,9 @@
         ><a routerLink="/resume">My résumé →</a>
       </div>
     </div>
-    <div class="graph" [class.paused]="motion.paused()" role="group" aria-label="Interactive project graph">
+    <div class="graph" role="group" aria-label="Interactive project graph">
       <div class="term-head">
-        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects</span
-        ><button
-          type="button"
-          (click)="motion.toggle()"
-          [attr.aria-pressed]="motion.paused()"
-          aria-label="Pause graph motion"
-        >
-          {{ motion.paused() ? '▶ Play' : 'Ⅱ Pause' }}
-        </button>
+        <span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span>~/projects</span>
       </div>
       <div class="orbit-controls">
         <label for="orbit-view">Explore</label>
@@ -83,7 +75,6 @@
               [class.occupied]="!!project"
               [class.hot]="project && active === project.slug"
               [style.color]="project?.color"
-              [style.animation-delay.s]="-1.2 * i"
             >
               <polyline [attr.points]="'50,50 ' + slot.via.join(',') + ' ' + slot.x + ',' + slot.y" />
               <circle [attr.cx]="slot.via[0]" [attr.cy]="slot.via[1]" r=".55" />

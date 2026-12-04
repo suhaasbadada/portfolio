@@ -23,28 +23,8 @@
 .sky circle {
   fill: currentColor;
 }
-.sky g {
-  transform-origin: center;
-  animation: night-sky 17s ease-in-out infinite alternate;
-}
-.sky.still g {
-  animation-play-state: paused;
-}
-@keyframes night-sky {
-  from {
-    transform: translate(-8px, -8px) rotate(-1deg);
-  }
-  to {
-    transform: translate(6px, 10px) rotate(1deg);
-  }
-}
 .site-foot div {
   flex-wrap: wrap;
-}
-@media (prefers-reduced-motion: reduce) {
-  .sky g {
-    animation: none;
-  }
 }
 main {
   flex: 1;

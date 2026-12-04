@@ -105,6 +105,11 @@ summary {
   outline: 3px solid var(--primary);
   outline-offset: 4px;
 }
+/* Keep the focus indicator within native control bounds, including in clipped panels. */
+:is(select, input, textarea):focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
 ::selection {
   background: var(--primary);
   color: var(--bg);

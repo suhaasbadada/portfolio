@@ -10,15 +10,15 @@ import { FormBuilder, Validators } from '@angular/forms';
 export class ContactComponent {
   readonly emailAddress = 'suhaasbadada.dev@gmail.com';
   readonly emailParts = this.emailAddress.split('@');
-  copyStatus = '';
+  copyState: 'idle' | 'copied' | 'error' = 'idle';
 
   async copyEmail(): Promise<void> {
-    this.copyStatus = '';
+    this.copyState = 'idle';
     try {
       await navigator.clipboard.writeText(this.emailAddress);
-      this.copyStatus = 'Email address copied.';
+      this.copyState = 'copied';
     } catch {
-      this.copyStatus = 'Select the address above to copy it manually.';
+      this.copyState = 'error';
     }
   }
 

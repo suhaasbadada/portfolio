@@ -3,7 +3,6 @@ import { Component, ElementRef, Injector, afterNextRender, computed, inject } fr
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { categories, projects } from '../projects';
-import { GraphMotion } from '../services/graph-motion.service';
 
 @Component({
   selector: 'app-portfolio',
@@ -17,7 +16,6 @@ export class PortfolioComponent {
   private readonly location = inject(Location);
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly injector = inject(Injector);
-  private readonly motion = inject(GraphMotion);
   private readonly params = toSignal(this.route.queryParamMap, {
     initialValue: this.route.snapshot.queryParamMap,
   });
@@ -56,8 +54,7 @@ export class PortfolioComponent {
   async regroup(mode: 'year' | 'category'): Promise<void> {
     if (mode === this.grouping()) return;
     const win = this.host.nativeElement.ownerDocument.defaultView;
-    const animate =
-      !!win && !this.motion.paused() && !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const animate = !!win && !win.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const visible = () =>
       Array.from(this.host.nativeElement.querySelectorAll<HTMLElement>('.project-node'))
         .map((el) => ({ el, rect: el.getBoundingClientRect() }))

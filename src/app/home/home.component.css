@@ -85,16 +85,6 @@
 .lights i + i + i {
   background: #80bd98;
 }
-.term-head button {
-  margin-left: auto;
-  border: 0;
-  padding: 6px;
-  color: var(--muted);
-  font: 0.72rem var(--mono);
-}
-.term-head button:hover {
-  color: var(--primary);
-}
 .network {
   position: relative;
   height: clamp(230px, 22vw, 286px);
@@ -134,6 +124,10 @@
   width: 100%;
   height: 100%;
 }
+/* Programmatic focus after filtering puts the next Tab on a project. The plot itself is not a control. */
+.network:focus {
+  outline: none;
+}
 .network line,
 .network polyline,
 .mesh path {
@@ -154,7 +148,6 @@
 }
 .junction.occupied {
   opacity: 0.82;
-  animation: mesh-pulse 5s ease-in-out infinite alternate;
 }
 .junction.occupied polyline {
   stroke-width: 1.7;
@@ -162,29 +155,9 @@
 }
 .junction.hot {
   opacity: 1;
-  animation: none;
 }
 .junction.hot polyline {
   stroke-width: 2;
-}
-.paused .junction {
-  animation-play-state: paused;
-}
-@keyframes mesh-pulse {
-  from {
-    opacity: 0.68;
-  }
-  to {
-    opacity: 0.95;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .junction.occupied {
-    animation: none;
-  }
-  .term-head button {
-    display: none;
-  }
 }
 .node,
 .hub {

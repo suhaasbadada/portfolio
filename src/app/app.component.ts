@@ -1,6 +1,5 @@
 import { DOCUMENT } from '@angular/common';
 import { Component, ElementRef, ViewChild, inject } from '@angular/core';
-import { GraphMotion } from './services/graph-motion.service';
 
 @Component({
   selector: 'app-root',
@@ -9,7 +8,6 @@ import { GraphMotion } from './services/graph-motion.service';
   styleUrl: './app.component.css',
 })
 export class AppComponent {
-  readonly motion = inject(GraphMotion);
   // Fixed coordinates also make the first server-rendered frame match the browser.
   readonly stars = [
     [8, 134],
