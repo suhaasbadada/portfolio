@@ -8,6 +8,20 @@ import { FormBuilder, Validators } from '@angular/forms';
   styleUrl: './contact.component.css',
 })
 export class ContactComponent {
+  readonly emailAddress = 'suhaasbadada.dev@gmail.com';
+  readonly emailParts = this.emailAddress.split('@');
+  copyStatus = '';
+
+  async copyEmail(): Promise<void> {
+    this.copyStatus = '';
+    try {
+      await navigator.clipboard.writeText(this.emailAddress);
+      this.copyStatus = 'Email address copied.';
+    } catch {
+      this.copyStatus = 'Select the address above to copy it manually.';
+    }
+  }
+
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly fb = inject(FormBuilder);
   readonly form = this.fb.nonNullable.group({
