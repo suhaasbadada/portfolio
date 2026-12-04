@@ -20,10 +20,42 @@
   display: flex;
   align-items: center;
   padding: 6px 12px;
+  gap: 0.55rem;
   border-radius: var(--control-radius);
   color: var(--text);
   font-weight: 650;
   letter-spacing: -0.03em;
+}
+.terminal-mark, .name-slot {
+  font-family: var(--mono);
+  letter-spacing: normal;
+}
+.terminal-mark {
+  font-size: 0.82rem;
+  color: var(--primary);
+}
+.name-slot {
+  width: calc(12ch + 2px);
+  font-size: 0.92rem;
+  color: color-mix(in srgb, var(--primary) 40%, var(--text));
+}
+.typed-name {
+  display: block;
+  width: 12ch;
+  line-height: 1.35;
+  white-space: pre;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .typed-name {
+    box-sizing: content-box;
+    border-right: 2px solid var(--primary);
+    animation: type-name 10s steps(12, end) infinite;
+  }
+  @keyframes type-name {
+    0%, 62%, 86%, 100% { width: 12ch; }
+    69%, 72% { width: 0; }
+  }
 }
 .brand:hover,
 nav a:hover {
