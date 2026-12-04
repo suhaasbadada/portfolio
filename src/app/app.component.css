@@ -23,6 +23,18 @@
 .sky circle {
   fill: currentColor;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .sky g {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: sky-drift var(--period, 22s) ease-in-out infinite;
+  }
+  @keyframes sky-drift {
+    0%, 100% { transform: none; }
+    35% { transform: translate(var(--dx, 18px), var(--dy, -14px)) rotate(1.5deg); }
+    70% { transform: translate(var(--turn-x, 10px), var(--turn-y, 16px)) rotate(-1deg); }
+  }
+}
 .site-foot div {
   flex-wrap: wrap;
 }
