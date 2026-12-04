@@ -9,8 +9,13 @@
       <h2>Send a message</h2>
       <div class="pair">
         <div>
-          <label for="name">Your name</label
-          ><input
+          <div class="field-heading">
+            <label for="name">Your name</label>
+            @if (error('name')) {
+              <small id="name-error">Required</small>
+            }
+          </div>
+          <input
             id="name"
             formControlName="name"
             autocomplete="name"
@@ -19,13 +24,17 @@
             [attr.aria-invalid]="error('name')"
             [attr.aria-describedby]="error('name') ? 'name-error' : null"
           />
-          @if (error('name')) {
-            <small id="name-error">Enter your name.</small>
-          }
         </div>
         <div>
-          <label for="email">Email address</label
-          ><input
+          <div class="field-heading">
+            <label for="email">Email address</label>
+            @if (error('email')) {
+              <small id="email-error">{{
+                form.controls.email.hasError('required') ? 'Required' : 'Invalid email'
+              }}</small>
+            }
+          </div>
+          <input
             id="email"
             type="email"
             formControlName="email"
@@ -35,17 +44,15 @@
             [attr.aria-invalid]="error('email')"
             [attr.aria-describedby]="error('email') ? 'email-error' : null"
           />
-          @if (error('email')) {
-            <small id="email-error">{{
-              form.controls.email.hasError('required')
-                ? 'Enter your email address.'
-                : 'Use an address like name@example.com.'
-            }}</small>
-          }
         </div>
       </div>
-      <label for="message">Message</label
-      ><textarea
+      <div class="field-heading">
+        <label for="message">Message</label>
+        @if (error('message')) {
+          <small id="message-error">Required</small>
+        }
+      </div>
+      <textarea
         id="message"
         formControlName="message"
         rows="6"
@@ -54,9 +61,6 @@
         [attr.aria-invalid]="error('message')"
         [attr.aria-describedby]="error('message') ? 'message-error' : null"
       ></textarea>
-      @if (error('message')) {
-        <small id="message-error">Write a message before sending.</small>
-      }
       <button class="action primary" type="submit" [disabled]="state === 'sending' || state === 'success'">
         {{ state === 'success' ? '✓ Sent' : state === 'sending' ? 'Sending…' : 'Send message' }}
       </button>
