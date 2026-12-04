@@ -81,13 +81,15 @@ aside a {
 }
 .email-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto auto;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   width: fit-content;
   max-width: 100%;
 }
 .address {
   margin-right: 0.4rem;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
   overflow-wrap: anywhere;
 }
 .email-icon {
@@ -105,12 +107,26 @@ aside a {
   background: var(--raised);
 }
 .email-icon svg {
+  grid-area: 1 / 1;
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
   width: 17px;
   height: 17px;
   stroke: currentColor;
   stroke-width: 1.7;
   stroke-linejoin: round;
   fill: none;
+}
+.check-glyph,
+.copied .copy-glyph {
+  opacity: 0;
+  transform: scale(0.75);
+}
+.copied .check-glyph {
+  opacity: 1;
+  transform: scale(1);
+  stroke-linecap: round;
 }
 .copy-status:not(:empty) {
   color: var(--muted);
