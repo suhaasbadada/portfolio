@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { ReactiveFormsModule } from '@angular/forms';
 import { ContactComponent } from './contact.component';
+import { SocialLinksComponent } from '../social-links.component';
 describe('Contact form (stubbed delivery)', () => {
   let fixture: ComponentFixture<ContactComponent>, c: ContactComponent, send: jasmine.Spy;
   const draft = { name: 'Test Visitor', email: 'test@example.test', message: 'Test draft' };
@@ -8,7 +9,7 @@ describe('Contact form (stubbed delivery)', () => {
     send = spyOn(window, 'fetch');
     await TestBed.configureTestingModule({
       declarations: [ContactComponent],
-      imports: [ReactiveFormsModule],
+      imports: [ReactiveFormsModule, SocialLinksComponent],
     }).compileComponents();
     fixture = TestBed.createComponent(ContactComponent);
     c = fixture.componentInstance;

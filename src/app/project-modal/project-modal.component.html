@@ -12,6 +12,12 @@
       </button>
     </div>
     <h2 id="detail-title">{{ project.name }}</h2>
+    <div class="links">
+      <a class="action primary" [href]="project.url">{{ linkLabel(project) }} ↗</a>
+      @if (project.source) {
+        <a class="source-link" [href]="project.source">Source code ↗</a>
+      }
+    </div>
     <p class="summary">{{ project.summary }}</p>
     @if (project.note) {
       <p class="note">{{ project.note }}</p>
@@ -51,12 +57,6 @@
     <div class="tag-list" aria-label="Technologies">
       @for (t of project.tags; track t) {
         <span>{{ t }}</span>
-      }
-    </div>
-    <div class="links">
-      <a class="action primary" [href]="project.url">{{ linkLabel(project) }} ↗</a>
-      @if (project.source) {
-        <a class="action" [href]="project.source">Source code ↗</a>
       }
     </div>
   </div>

@@ -21,15 +21,7 @@
 <footer class="shell site-foot">
   <span>© 2026 Suhaas Rao Badada</span>
   <div>
-    <button
-      class="motion"
-      (click)="motion.toggle()"
-      [attr.aria-pressed]="motion.paused()"
-      aria-label="Pause graph motion"
-    >
-      {{ motion.paused() ? 'Play graph' : 'Pause graph' }}
-    </button>
-    <a href="https://github.com/suhaasbadada">GitHub ↗</a
-    ><a href="https://www.linkedin.com/in/suhaasbadada">LinkedIn ↗</a><a routerLink="/contact">Contact →</a>
+    <app-social-links></app-social-links>
+    <a routerLink="/contact">Contact →</a>
   </div>
 </footer>

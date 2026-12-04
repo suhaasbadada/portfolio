@@ -3,11 +3,12 @@ import { provideRouter } from '@angular/router';
 import { AppComponent } from './app.component';
 import { NavComponent } from './nav/nav.component';
 import { RouterModule } from '@angular/router';
+import { SocialLinksComponent } from './social-links.component';
 
 describe('Navigation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [RouterModule],
+      imports: [RouterModule, SocialLinksComponent],
       declarations: [AppComponent, NavComponent],
       providers: [provideRouter([])],
     }).compileComponents();

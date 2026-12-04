@@ -38,21 +38,12 @@
     transform: translate(6px, 10px) rotate(1deg);
   }
 }
-.motion {
-  padding: 0;
-  border: 0;
-  color: var(--muted);
-  font: inherit;
-}
 .site-foot div {
   flex-wrap: wrap;
 }
 @media (prefers-reduced-motion: reduce) {
   .sky g {
     animation: none;
-  }
-  .motion {
-    display: none;
   }
 }
 main {
@@ -85,6 +76,7 @@ main {
 }
 .site-foot div {
   display: flex;
+  align-items: center;
   gap: 1.3rem;
 }
 .site-foot a {

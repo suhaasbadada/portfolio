@@ -161,11 +161,27 @@ dt {
   align-items: center;
   gap: 14px;
 }
-.employer .org-mark { margin: 0; }
+.employer .org-mark {
+  margin: 0;
+}
 .internship {
   margin: 1rem 0 0 0.5rem;
   padding-left: 1rem;
   border-left: 2px solid var(--line);
 }
-.internship h4 { margin: 0; font-size: 1.1rem; }
-.internship .date { margin: 0.2rem 0 0.4rem; }
+.internship h4 {
+  margin: 0;
+  font-size: 1.1rem;
+}
+.internship .date {
+  margin: 0.2rem 0 0.4rem;
+}
+.record .grade {
+  display: inline-block;
+  padding: 0.12rem 0.55rem;
+  margin: 0.2rem 0.25rem;
+  border-radius: 5px;
+  color: var(--primary);
+  background: var(--tint);
+  font: 600 0.9rem/1.6 var(--mono);
+}
