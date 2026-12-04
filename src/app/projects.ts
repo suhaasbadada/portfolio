@@ -7,11 +7,11 @@ export const categories: Category[] = ['Applied AI', 'Data & research', 'Web app
 export const projects: Project[] = [
   {
     slug: 'mintwakeword',
-    name: 'MintWakeWord',
+    name: 'mintWakeWord',
     year: 2026,
     category: 'Data & research',
     summary:
-      'Can you add a custom wake word without spending hours training a model? MintWakeWord takes a phrase and its pronunciation and generates a small .wake file for offline detection.',
+      'Can you add a custom wake word without spending hours training a model? mintWakeWord takes a phrase and its pronunciation and generates a small .wake file for offline detection.',
     note: 'The Python and Rust detectors compare incoming audio with acoustic templates using dynamic time warping. The experiment works on synthesized speech, but it missed too many examples in an early human-speech test for reliable always-on use.',
     url: 'https://suhaasbadada.github.io/mintwakeword/',
     source: github + 'mintwakeword',
