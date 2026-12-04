@@ -14,9 +14,6 @@
   pointer-events: none;
   z-index: -1;
 }
-.site-foot div {
-  flex-wrap: wrap;
-}
 main {
   flex: 1;
   outline: none;
@@ -44,12 +41,4 @@ main {
   padding-block: 1.6rem 2rem;
   font: 0.78rem var(--mono);
   color: var(--muted);
-}
-.site-foot div {
-  display: flex;
-  align-items: center;
-  gap: 1.3rem;
-}
-.site-foot a {
-  color: inherit;
 }
