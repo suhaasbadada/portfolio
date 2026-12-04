@@ -27,7 +27,7 @@ export class HomeComponent {
     'Applied AI': 'var(--accent)',
     'Web apps': 'var(--primary)',
     'Data & research': 'var(--gold)',
-    'Developer tools': 'var(--soft)',
+    'Developer tools': 'var(--primary)',
   };
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
@@ -50,7 +50,44 @@ export class HomeComponent {
       ? this.featured.flatMap((slug) => projects.filter((p) => p.slug === slug))
       : projects.filter((p) => branch === 'all' || branch === String(p.year) || branch === p.category);
   });
-  private readonly batchSize = 4;
+  // These are junctions in the mesh. Each label and its incident edges share one endpoint.
+  readonly slots = [
+    {
+      x: 24,
+      y: 22,
+      neighbors: [
+        [12, 40],
+        [39, 7],
+      ],
+    },
+    {
+      x: 76,
+      y: 27,
+      neighbors: [
+        [51, 16],
+        [93, 12],
+        [90, 43],
+      ],
+    },
+    {
+      x: 22,
+      y: 75,
+      neighbors: [
+        [10, 92],
+        [32, 52],
+      ],
+    },
+    {
+      x: 76,
+      y: 81,
+      neighbors: [
+        [61, 91],
+        [91, 60],
+        [89, 100],
+      ],
+    },
+  ];
+  private readonly batchSize = this.slots.length;
   readonly pages = computed(() => Math.ceil(this.matches().length / this.batchSize));
   readonly page = computed(() => {
     // Old shared project links predate the page parameter. Reveal their node on dismissal.
@@ -66,8 +103,8 @@ export class HomeComponent {
       .map((project, i) => {
         return {
           ...project,
-          x: i % 2 === 0 ? 24 : 76,
-          y: [22, 27, 75, 81][i],
+          x: this.slots[i].x,
+          y: this.slots[i].y,
           color: this.colors[project.category],
           label: project.slug === 'indiana-toxicity-watch' ? 'Toxicity Watch' : project.name,
         };
@@ -94,7 +131,6 @@ export class HomeComponent {
   }
   private updateGraph(branch: string, page: number): void {
     this.active = null;
-    this.pointer = null;
     void this.router.navigate([], {
       relativeTo: this.route,
       queryParams: { orbit: branch === 'featured' ? null : branch, page: page === 1 ? null : page },
@@ -106,15 +142,5 @@ export class HomeComponent {
     const p = this.nodes().find((n) => n.slug === this.active);
     return p ? `${p.name} · ${p.year} · ${p.category}` : 'Pick a node to open a project.';
   }
-  pointer: { x: number; y: number } | null = null;
   readonly motion = inject(GraphMotion);
-
-  trace(event: PointerEvent): void {
-    if (event.pointerType === 'touch' || this.motion.paused()) return;
-    const rect = (event.currentTarget as HTMLElement).getBoundingClientRect();
-    this.pointer = {
-      x: ((event.clientX - rect.left) * 100) / rect.width,
-      y: ((event.clientY - rect.top) * 100) / rect.height,
-    };
-  }
 }

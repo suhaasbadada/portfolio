@@ -139,48 +139,45 @@
   fill: none;
   stroke: currentColor;
 }
-.mesh {
+.mesh,
+.junction {
   color: var(--soft);
   opacity: 0.34;
   fill: currentColor;
 }
-.mesh path {
+.mesh path,
+.junction line {
   stroke-width: 0.85;
 }
-.edge {
-  opacity: 0.6;
+.junction.occupied {
+  opacity: 0.82;
+  animation: mesh-pulse 5s ease-in-out infinite alternate;
+}
+.junction.occupied line {
   stroke-width: 1.5;
 }
-.packet {
-  stroke-width: 3;
-  stroke-linecap: round;
-  stroke-dasharray: 3 97;
-  animation: transmit 5s linear infinite;
-}
-.hot .edge {
+.junction.hot {
   opacity: 1;
-  stroke-width: 3;
+  animation: none;
 }
-.trace {
-  color: var(--accent);
-  fill: currentColor;
+.junction.hot line {
+  stroke-width: 2;
 }
-.trace line {
-  stroke-dasharray: 3 5;
-}
-.paused .packet {
+.paused .junction {
   animation-play-state: paused;
 }
-@keyframes transmit {
+@keyframes mesh-pulse {
+  from {
+    opacity: 0.68;
+  }
   to {
-    stroke-dashoffset: -100;
+    opacity: 0.95;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .packet {
+  .junction.occupied {
     animation: none;
   }
-  .trace,
   .term-head button {
     display: none;
   }
