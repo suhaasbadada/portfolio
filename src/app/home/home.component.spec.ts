@@ -57,9 +57,8 @@ describe('Homepage project graph', () => {
     harness.detectChanges();
     expect(home.querySelectorAll('.node').length).toBe(5);
     const open = nextNavigation();
-    home
-      .querySelector('#open-shop-management-system')!
-      .dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true }));
+    const opener = home.querySelector<SVGAElement>('#open-shop-management-system')!;
+    opener.dispatchEvent(new MouseEvent('click', { detail: 1, bubbles: true, cancelable: true }));
     await open;
     harness.detectChanges();
     expect(router.parseUrl(router.url).root.children['primary']?.segments.length ?? 0).toBe(0);
@@ -71,10 +70,13 @@ describe('Homepage project graph', () => {
     harness.detectChanges();
     expect(router.parseUrl(router.url).queryParams['orbit']).toBe('Web apps');
     expect(home.querySelector('dialog')).toBeNull();
-    expect(home.querySelector('#open-shop-management-system')).not.toBeNull();
+    await Promise.resolve(); // Focus returns after Angular removes the dialog.
+    expect(document.activeElement).toBe(opener);
+    expect(getComputedStyle(opener.querySelector('rect')!).strokeWidth).toBe('1.3px');
     const change = nextNavigation();
     const select = home.querySelector<HTMLSelectElement>('#orbit-view')!;
     select.focus();
+    expect(opener.hasAttribute('data-project-return')).toBeFalse();
     select.value = '2024';
     select.dispatchEvent(new Event('change'));
     await change;

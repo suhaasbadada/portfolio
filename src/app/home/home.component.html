@@ -60,6 +60,7 @@
         </p>
         <div class="feature-links">
           <a
+            projectDialogTrigger aria-haspopup="dialog"
             [routerLink]="[]"
             [queryParams]="{ project: 'mintwakeword' }"
             queryParamsHandling="merge"
@@ -86,11 +87,12 @@
           stays on your Mac.
         </p>
         <div class="feature-links">
-          <a [routerLink]="[]" [queryParams]="{ project: 'handsfree' }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
+          <a projectDialogTrigger aria-haspopup="dialog" [routerLink]="[]" [queryParams]="{ project: 'handsfree' }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
         </div>
       </div>
       <a
         class="app-shot"
+        projectDialogTrigger aria-haspopup="dialog"
         [routerLink]="[]" queryParamsHandling="merge" [state]="{ homeDetail: true }"
         [queryParams]="{ project: 'handsfree' }"
         aria-label="View HandsFree screenshots"
@@ -106,6 +108,7 @@
         <article class="feature">
           <a
             class="cover"
+            projectDialogTrigger aria-haspopup="dialog"
             [routerLink]="[]" queryParamsHandling="merge" [state]="{ homeDetail: true }"
             [queryParams]="{ project: p.slug }"
             [attr.aria-label]="'View ' + p.name"
@@ -129,7 +132,7 @@
             </h3>
             <p>{{ p.summary }}</p>
             <div class="feature-links">
-              <a [routerLink]="[]" [queryParams]="{ project: p.slug }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
+              <a projectDialogTrigger aria-haspopup="dialog" [routerLink]="[]" [queryParams]="{ project: p.slug }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
             </div>
           </div>
         </article>

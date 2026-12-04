@@ -9,6 +9,7 @@ import {
   signal,
 } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { ProjectDialogTriggerDirective } from '../project-modal/project-dialog-trigger.directive';
 import { Category, Project } from '../_models/Project';
 
 type Point = { x: number; y: number };
@@ -56,7 +57,7 @@ function layout(projects: Project[], overview: boolean) {
 @Component({
   selector: 'app-project-explorer',
   standalone: true,
-  imports: [RouterLink],
+  imports: [RouterLink, ProjectDialogTriggerDirective],
   templateUrl: './project-explorer.component.html',
   styleUrl: './project-explorer.component.css',
 })

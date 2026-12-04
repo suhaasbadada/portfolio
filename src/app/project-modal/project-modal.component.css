@@ -2,8 +2,10 @@ dialog {
   width: min(720px, calc(100vw - 24px));
   height: min(680px, 85svh);
   overflow: auto;
-  scrollbar-width: thin;
-  scrollbar-color: var(--soft) transparent;
+  scrollbar-width: none;
+}
+dialog::-webkit-scrollbar {
+  display: none;
 }
 .detail {
   padding: clamp(16px, 3vw, 32px);
