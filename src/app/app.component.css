@@ -1,7 +1,59 @@
 :host {
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-height: 100svh;
+}
+.sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  color: var(--primary);
+  opacity: 0.23;
+}
+.sky path {
+  fill: none;
+  stroke: currentColor;
+  stroke-opacity: 0.55;
+  stroke-width: 1;
+}
+.sky circle {
+  fill: currentColor;
+}
+.sky g {
+  transform-origin: center;
+  animation: night-sky 17s ease-in-out infinite alternate;
+}
+.sky.still g {
+  animation-play-state: paused;
+}
+@keyframes night-sky {
+  from {
+    transform: translate(-8px, -8px) rotate(-1deg);
+  }
+  to {
+    transform: translate(6px, 10px) rotate(1deg);
+  }
+}
+.motion {
+  padding: 0;
+  border: 0;
+  color: var(--muted);
+  font: inherit;
+}
+.site-foot div {
+  flex-wrap: wrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky g {
+    animation: none;
+  }
+  .motion {
+    display: none;
+  }
 }
 main {
   flex: 1;

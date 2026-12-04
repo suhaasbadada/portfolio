@@ -1,9 +1,34 @@
 <a class="skip" [routerLink]="[]" queryParamsHandling="preserve" fragment="content">Skip to content</a>
+<svg
+  class="sky"
+  [class.still]="motion.paused()"
+  viewBox="0 0 1280 900"
+  preserveAspectRatio="xMidYMid slice"
+  aria-hidden="true"
+  focusable="false"
+>
+  <g>
+    <path
+      d="M8 134 90 66 179 112 102 207 8 134 M102 207 19 282 165 321 102 207 M19 282 55 416 165 321 M55 416 193 501 41 594 55 416 M41 594 221 669 116 755 3 876 M41 594 116 755 M976 70 1083 152 1178 83 1207 261 1083 152 1048 303 1207 261 1149 416 1048 303 M1149 416 996 493 1226 561 1149 416 M996 493 1095 664 1226 561 1234 792 1095 664 1008 857"
+    />
+    @for (s of stars; track $index) {
+      <circle [attr.cx]="s[0]" [attr.cy]="s[1]" [attr.r]="$index % 3 === 0 ? 3.4 : 2.2" />
+    }
+  </g>
+</svg>
 <app-nav></app-nav>
 <main id="content" #content tabindex="-1"><router-outlet (activate)="onPageChange()"></router-outlet></main>
 <footer class="shell site-foot">
   <span>© 2026 Suhaas Rao Badada</span>
   <div>
+    <button
+      class="motion"
+      (click)="motion.toggle()"
+      [attr.aria-pressed]="motion.paused()"
+      aria-label="Pause graph motion"
+    >
+      {{ motion.paused() ? 'Play graph' : 'Pause graph' }}
+    </button>
     <a href="https://github.com/suhaasbadada">GitHub ↗</a
     ><a href="https://www.linkedin.com/in/suhaasbadada">LinkedIn ↗</a><a routerLink="/contact">Contact →</a>
   </div>

@@ -15,7 +15,11 @@ export const projects: Project[] = [
     note: 'Whisper runs on Apple Silicon using Metal. After the initial model download, dictation works offline without an account or cloud transcription. If HandsFree can’t verify the original field, it offers a manual paste instead.',
     url: 'https://suhaasbadada.github.io/handsfree/',
     source: github + 'handsfree',
-    pictures: [],
+    pictures: ['assets/previews/handsfree-window.webp', 'assets/previews/handsfree-editor.webp'],
+    captions: [
+      'HandsFree on macOS (local usage totals hidden)',
+      'Private dictation editor and microphone controls',
+    ],
     tags: ['macOS', 'Whisper', 'Metal', 'Rust', 'Tauri', 'TypeScript'],
   },
   {

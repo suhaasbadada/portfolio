@@ -133,3 +133,17 @@ dt {
     font-size: 0.84rem;
   }
 }
+.org-mark {
+  float: left;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 0 14px 8px 0;
+  background: white;
+  border: 1px solid var(--line);
+}
+.record article {
+  display: flow-root;
+}
+.record .org {
+  clear: both;
+}
