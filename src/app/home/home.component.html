@@ -11,7 +11,7 @@
         into text without sending audio to the cloud.
       </p>
       <div class="actions">
-        <a class="action primary" [routerLink]="[]" fragment="selected-work">View selected work</a
+        <a class="action primary" [routerLink]="[]" fragment="selected-work">View selected projects</a
         ><a routerLink="/resume">My résumé</a>
       </div>
     </div>
@@ -47,7 +47,7 @@
   </section>
   <section id="selected-work" class="selected" tabindex="-1" aria-labelledby="work-heading">
     <div class="section-head">
-      <h2 id="work-heading">Selected work</h2>
+      <h2 id="work-heading">Selected projects</h2>
       <a routerLink="/portfolio">All {{ count }} projects</a>
     </div>
     <article class="release frosted">
@@ -86,12 +86,12 @@
           stays on your Mac.
         </p>
         <div class="feature-links">
-          <a routerLink="/portfolio" [queryParams]="{ project: 'handsfree' }">Project details</a>
+          <a [routerLink]="[]" [queryParams]="{ project: 'handsfree' }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
         </div>
       </div>
       <a
         class="app-shot"
-        routerLink="/portfolio"
+        [routerLink]="[]" queryParamsHandling="merge" [state]="{ homeDetail: true }"
         [queryParams]="{ project: 'handsfree' }"
         aria-label="View HandsFree screenshots"
         ><img
@@ -106,7 +106,7 @@
         <article class="feature">
           <a
             class="cover"
-            routerLink="/portfolio"
+            [routerLink]="[]" queryParamsHandling="merge" [state]="{ homeDetail: true }"
             [queryParams]="{ project: p.slug }"
             [attr.aria-label]="'View ' + p.name"
             ><img
@@ -129,7 +129,7 @@
             </h3>
             <p>{{ p.summary }}</p>
             <div class="feature-links">
-              <a routerLink="/portfolio" [queryParams]="{ project: p.slug }">Project details</a>
+              <a [routerLink]="[]" [queryParams]="{ project: p.slug }" queryParamsHandling="merge" [state]="{ homeDetail: true }">Project details</a>
             </div>
           </div>
         </article>

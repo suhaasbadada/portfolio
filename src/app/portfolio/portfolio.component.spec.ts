@@ -8,8 +8,8 @@ import { ProjectTitleComponent } from '../project-title.component';
 describe('Project map navigation', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PortfolioComponent, ProjectModalComponent],
-      imports: [RouterModule, ProjectTitleComponent],
+      declarations: [PortfolioComponent],
+      imports: [RouterModule, ProjectTitleComponent, ProjectModalComponent],
       providers: [provideRouter([{ path: 'portfolio', component: PortfolioComponent }])],
     }).compileComponents();
   });
