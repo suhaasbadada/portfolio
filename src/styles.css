@@ -45,7 +45,10 @@
   box-sizing: border-box;
 }
 html {
-  scroll-padding-top: 1rem;
+  scroll-padding-top: 5.5rem;
+}
+@media (max-width: 720px) {
+  html { scroll-padding-top: 7rem; }
 }
 body {
   margin: 0;
@@ -228,15 +231,15 @@ dialog::backdrop {
 @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   @media not (prefers-reduced-transparency: reduce) {
     .frosted {
-      background: linear-gradient(145deg, #ffffff0d, transparent 48%),
-        color-mix(in srgb, var(--surface) 69%, transparent);
-      -webkit-backdrop-filter: blur(16px) saturate(125%);
-      backdrop-filter: blur(16px) saturate(125%);
-      box-shadow: inset 0 1px 0 #ffffff24, 0 8px 26px -14px #0006;
+      background: linear-gradient(145deg, #ddfff522, #ffffff05 45%, #c9b1ff12),
+        color-mix(in srgb, var(--surface) 56%, transparent);
+      -webkit-backdrop-filter: blur(14px) saturate(155%);
+      backdrop-filter: blur(14px) saturate(155%);
+      box-shadow: inset 0 1px 1px #ffffff49, inset 0 -1px 0 #c0eee51c, 0 8px 22px -10px #0008;
     }
     [data-theme='light'] .frosted {
-      background: linear-gradient(145deg, #ffffff96, transparent 55%), #fffefaac;
-      box-shadow: inset 0 1px 0 #ffffffef, 0 8px 26px -14px #28473f40;
+      background: linear-gradient(145deg, #ffffffbb, #ffffff20 55%, #aad6cb33), #fffefa88;
+      box-shadow: inset 0 1px 1px white, inset 0 -1px 0 #48756822, 0 7px 20px -9px #28473f55;
     }
   }
 }

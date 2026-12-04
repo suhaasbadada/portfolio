@@ -1,5 +1,12 @@
-header {
-  border-bottom: 1px solid var(--line);
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 8;
+  pointer-events: none;
+}
+.bar a, .bar button, dialog {
+  pointer-events: auto;
 }
 .bar {
   min-height: 76px;
@@ -12,6 +19,8 @@ header {
   display: flex;
   align-items: center;
   gap: 12px;
+  padding: 4px 14px 4px 5px;
+  border-radius: 24px;
   color: var(--text);
   font-weight: 650;
   letter-spacing: -0.03em;
@@ -26,7 +35,7 @@ nav a:hover {
   border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
   font: 700 18px/34px var(--mono);
   padding: 0 6px;
-  border-radius: 6px;
+  border-radius: 50%;
 }
 .brand b span {
   color: var(--text);
@@ -35,30 +44,29 @@ nav,
 .utilities {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 7px;
 }
 nav a {
   color: var(--muted);
   font-size: 0.89rem;
   font-weight: 550;
   line-height: 40px;
-  border-radius: 6px;
+  border-radius: 22px;
   padding: 0 13px;
 }
 nav a.active,
 nav a.root-active,
 nav a:hover {
-  color: var(--text);
-  background: var(--raised);
+  color: var(--primary);
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
 }
 .utilities {
-  border-left: 1px solid var(--line);
-  padding-left: clamp(9px, 2vw, 25px);
   gap: 7px;
 }
 .utilities button {
-  border: 1px solid var(--line);
-  border-radius: 6px;
+  border: 0;
+  border-radius: 20px;
   min-height: 36px;
   color: var(--muted);
   display: flex;
@@ -66,7 +74,6 @@ nav a:hover {
   justify-content: center;
 }
 .utilities button:hover {
-  border-color: var(--primary);
   color: var(--primary);
 }
 .commands {

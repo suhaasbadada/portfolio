@@ -1,11 +1,11 @@
-<header class="frosted">
-  <div class="shell bar">
-    <a class="brand" routerLink="/home" aria-label="Suhaas Badada, home"
+<header class="shell bar">
+    <a class="brand frosted" routerLink="/home" aria-label="Suhaas Badada, home"
       ><b aria-hidden="true">s<span>b</span>_</b><span>Suhaas Badada</span></a
     >
     <nav aria-label="Main navigation">
       @for (p of pages; track p.path) {
         <a
+          class="frosted"
           [routerLink]="p.path"
           routerLinkActive="active"
           #active="routerLinkActive"
@@ -17,7 +17,7 @@
     </nav>
     <div class="utilities">
       <button
-        class="commands"
+        class="commands frosted"
         type="button"
         (click)="open()"
         aria-label="Open command palette"
@@ -26,7 +26,7 @@
       >
         <span aria-hidden="true">&gt;_</span><kbd>⌘ K</kbd></button
       ><button
-        class="mode"
+        class="mode frosted"
         type="button"
         (click)="theme.toggle()"
         aria-label="Toggle light or dark theme"
@@ -46,7 +46,6 @@
         </svg>
       </button>
     </div>
-  </div>
 </header>
 <dialog
   class="frosted"
