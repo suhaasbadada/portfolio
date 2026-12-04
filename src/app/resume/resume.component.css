@@ -156,3 +156,16 @@ dt {
   display: inline-block;
   color: var(--muted);
 }
+.employer {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.employer .org-mark { margin: 0; }
+.internship {
+  margin: 1rem 0 0 0.5rem;
+  padding-left: 1rem;
+  border-left: 2px solid var(--line);
+}
+.internship h4 { margin: 0; font-size: 1.1rem; }
+.internship .date { margin: 0.2rem 0 0.4rem; }
