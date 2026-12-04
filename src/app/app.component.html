@@ -1,21 +1,5 @@
 <a class="skip" [routerLink]="[]" queryParamsHandling="preserve" fragment="content">Skip to content</a>
-<svg
-  #sky
-  class="sky"
-  viewBox="0 0 1280 900"
-  preserveAspectRatio="xMinYMid slice"
-  aria-hidden="true"
-  focusable="false"
->
-  @for (branch of skyBranches; track $index) {
-    <g>
-      <path [attr.d]="branch.path" />
-      @for (s of branch.stars; track $index) {
-        <circle [attr.cx]="s[0]" [attr.cy]="s[1]" [attr.r]="$index % 3 === 0 ? 3.4 : 2.2" />
-      }
-    </g>
-  }
-</svg>
+<canvas #sky class="sky" aria-hidden="true"></canvas>
 <app-nav></app-nav>
 <main id="content" #content tabindex="-1"><router-outlet (activate)="onPageChange()"></router-outlet></main>
 <footer class="shell site-foot">
