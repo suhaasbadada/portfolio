@@ -6,6 +6,19 @@ const slides = (prefix: string, count: number, ext = 'png') =>
 export const categories: Category[] = ['Applied AI', 'Data & research', 'Web apps', 'Developer tools'];
 export const projects: Project[] = [
   {
+    slug: 'mintwakeword',
+    name: 'MintWakeWord',
+    year: 2026,
+    category: 'Data & research',
+    summary:
+      'Can you add a custom wake word without spending hours training a model? MintWakeWord takes a phrase and its pronunciation and generates a small .wake file for offline detection.',
+    note: 'The Python and Rust detectors compare incoming audio with acoustic templates using dynamic time warping. The experiment works on synthesized speech, but it missed too many examples in an early human-speech test for reliable always-on use.',
+    url: 'https://suhaasbadada.github.io/mintwakeword/',
+    source: github + 'mintwakeword',
+    pictures: [],
+    tags: ['Python', 'Rust', 'Keyword spotting', 'MFCC', 'Dynamic time warping'],
+  },
+  {
     slug: 'handsfree',
     name: 'HandsFree',
     year: 2026,

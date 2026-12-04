@@ -137,6 +137,29 @@
     </div>
     <article class="release">
       <div class="release-copy">
+        <p class="meta">Experimental research · Python + Rust</p>
+        <h3>MintWakeWord</h3>
+        <p>
+          I wanted to try a new wake word without starting another hours-long training run. This experiment
+          turns a pronunciation into a small file an offline detector can listen for.
+        </p>
+        <div class="feature-links">
+          <a
+            [routerLink]="[]"
+            [queryParams]="{ project: 'mintwakeword' }"
+            queryParamsHandling="merge"
+            [state]="{ homeDetail: true }"
+            >Project details →</a
+          ><a href="https://suhaasbadada.github.io/mintwakeword/">Try a wake word ↗</a>
+        </div>
+      </div>
+      <figure class="wake-example">
+        <figcaption class="meta">Example wake phrase</figcaption>
+        <strong>“Hey Nova”</strong><code>hh ey n ow v ax</code><span>↓</span><code>hey_nova.wake</code>
+      </figure>
+    </article>
+    <article class="release">
+      <div class="release-copy">
         <p class="meta">macOS · Rust + Whisper</p>
         <h3><img src="assets/previews/handsfree-icon.webp" width="38" height="38" alt="" />HandsFree</h3>
         <p>

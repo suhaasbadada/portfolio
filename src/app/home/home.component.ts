@@ -16,7 +16,13 @@ export class HomeComponent {
   readonly count = projects.length;
   readonly categories = categories;
   readonly years = [...new Set(projects.map((p) => p.year))].sort((a, b) => b - a);
-  private readonly featured = ['handsfree', 'strike3', 'indiana-toxicity-watch', 'hoosier-prints'];
+  private readonly featured = [
+    'mintwakeword',
+    'handsfree',
+    'strike3',
+    'indiana-toxicity-watch',
+    'hoosier-prints',
+  ];
   private readonly colors: Record<Category, string> = {
     'Applied AI': 'var(--accent)',
     'Web apps': 'var(--primary)',
