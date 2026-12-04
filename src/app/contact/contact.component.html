@@ -76,9 +76,14 @@
     </form>
     <aside>
       <p class="eyebrow">Other ways to reach me</p>
-      <div>
+      <div class="email-card">
         <h2>Email</h2>
-        <a href="mailto:suhaasbadada.dev@gmail.com">suhaasbadada.dev&#64;gmail.com ↗</a>
+        <a class="email-link" [href]="'mailto:' + emailAddress">
+          <span class="address">{{ emailParts[0] }}<wbr />&#64;{{ emailParts[1] }}</span>
+          <span class="compose">Open email app ↗</span>
+        </a>
+        <button type="button" class="copy-email" (click)="copyEmail()">Copy address</button>
+        <p class="copy-status" role="status">{{ copyStatus }}</p>
       </div>
       <div>
         <h2>Schedule a call</h2>
