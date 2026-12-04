@@ -1,4 +1,4 @@
-import { Component, ElementRef, inject } from '@angular/core';
+import { Component, ElementRef, OnDestroy, inject } from '@angular/core';
 import { FormBuilder, Validators } from '@angular/forms';
 
 @Component({
@@ -7,18 +7,28 @@ import { FormBuilder, Validators } from '@angular/forms';
   templateUrl: './contact.component.html',
   styleUrl: './contact.component.css',
 })
-export class ContactComponent {
+export class ContactComponent implements OnDestroy {
   readonly emailAddress = 'suhaasbadada.dev@gmail.com';
   readonly emailParts = this.emailAddress.split('@');
   copyState: 'idle' | 'copied' | 'error' = 'idle';
+  private copyAttempt = 0;
+  private resetCopy?: ReturnType<typeof setTimeout>;
+
+  ngOnDestroy(): void {
+    ++this.copyAttempt;
+    clearTimeout(this.resetCopy);
+  }
 
   async copyEmail(): Promise<void> {
-    this.copyState = 'idle';
+    const attempt = ++this.copyAttempt;
+    clearTimeout(this.resetCopy);
     try {
       await navigator.clipboard.writeText(this.emailAddress);
+      if (attempt !== this.copyAttempt) return;
       this.copyState = 'copied';
+      this.resetCopy = setTimeout(() => (this.copyState = 'idle'), 1800);
     } catch {
-      this.copyState = 'error';
+      if (attempt === this.copyAttempt) this.copyState = 'error';
     }
   }
 
