@@ -1,72 +1,89 @@
+:host {
+  display: block;
+  margin-bottom: 0.7rem;
+}
 article {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) 118px;
-  gap: clamp(1rem, 3vw, 3rem);
-  border-top: 1px solid var(--line);
-  padding: 1.45rem 0;
+  grid-template-columns: 38px minmax(0, 1fr) auto;
+  align-items: start;
+  gap: clamp(0.85rem, 2vw, 1.65rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+article:has(.detail-link:hover),
+article:has(.detail-link:focus-visible) {
+  border-color: var(--primary);
+  background: var(--raised);
 }
 .index {
-  border: 1px solid var(--line);
-  background: var(--surface);
-  width: 38px;
-  height: 38px;
   display: grid;
   place-items: center;
+  width: 38px;
+  height: 38px;
   border-radius: 5px;
+  background: var(--raised);
 }
 h2 {
-  font-size: clamp(1.4rem, 3vw, 2.1rem);
-  margin: 0.3rem 0 0.55rem;
+  font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+  margin: 0.25rem 0 0.4rem;
 }
-h2 a {
+.detail-link {
   color: var(--text);
+}
+.detail-link span {
+  color: var(--primary);
+  font-size: 0.8em;
+}
+/* Extend the native link over the row; outbound links keep their own targets. */
+.detail-link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: 8px;
+}
+.detail-link:focus-visible {
+  outline: 0;
+}
+.detail-link:focus-visible::after {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 p {
   color: var(--muted);
-  max-width: 67ch;
-}
-.meta span {
-  color: var(--primary);
-  margin: 0 0.25rem;
+  max-width: 68ch;
 }
 .row-actions {
-  display: flex;
-  flex-direction: column;
-  align-items: end;
-  justify-content: center;
-  gap: 0.65rem;
-  font-size: 0.84rem;
+  display: grid;
+  justify-items: end;
+  align-self: center;
+  gap: 0.15rem;
 }
-.row-actions .action {
-  min-height: 40px;
-}
-.row-actions a + a {
+.row-actions a {
+  position: relative;
+  z-index: 2;
   color: var(--muted);
+  padding: 0.35rem 0.2rem;
+  font-size: 0.88rem;
+}
+.row-actions a:hover {
+  color: var(--primary);
 }
 @media (max-width: 600px) {
   article {
     grid-template-columns: 1fr;
-    gap: 0.85rem;
+    gap: 0.5rem;
   }
   .index {
     display: none;
   }
   .row-actions {
-    flex-direction: row;
-    align-items: center;
-    justify-content: start;
-    gap: 1.1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
   }
-}
-.app-preview {
-  display: block;
-  width: min(100%, 330px);
-  margin-top: 1rem;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  overflow: hidden;
-}
-.app-preview img {
-  width: 100%;
-  height: auto;
 }
