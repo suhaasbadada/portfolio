@@ -15,14 +15,14 @@ export function animateMesh(canvas: HTMLCanvasElement): () => void {
     const ratio = Math.min(devicePixelRatio || 1, 1.5);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     ctx!.setTransform(ratio, 0, 0, ratio, 0, 0);
-    step = Math.max(98, width < 650 ? 110 : 148, Math.sqrt(width * height / 105));
+    step = Math.max(width < 650 ? 125 : 170, Math.sqrt(width * height / 84));
     const cols = Math.ceil(width / step) + 3, rows = Math.ceil(height / step) + 3;
     nodes.length = edges.length = positions.length = 0;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const i = nodes.length;
       nodes.push({ x: (c - 1 + (r % 2) / 2 + (Math.random() - .5) * .55) * step,
         y: (r - .7 + (Math.random() - .5) * .55) * step,
-        phase: Math.random() * Math.PI * 2, speed: .55 + Math.random() * .5, heat: 0 });
+        phase: Math.random() * Math.PI * 2, speed: .36 + Math.random() * .33, heat: 0 });
       positions.push({ x: 0, y: 0 });
       if (c) edges.push([i - 1, i]);
       if (r) {
@@ -51,29 +51,28 @@ export function animateMesh(canvas: HTMLCanvasElement): () => void {
       const p = positions[i], a = n.phase + t * n.speed;
       p.x = n.x + step * (.22 * Math.sin(a) + .08 * Math.cos(.7 * a + n.phase));
       p.y = n.y + step * (.23 * Math.cos(.8 * a + n.phase) + .08 * Math.sin(1.3 * a));
-      n.heat = pointer ? Math.max(0, 1 - Math.hypot(p.x - pointer.x, p.y - pointer.y) / 190) : 0;
+      n.heat = pointer ? Math.max(0, 1 - Math.hypot(p.x - pointer.x, p.y - pointer.y) / 145) : 0;
     }
     for (const [i, j] of edges) {
       const a = positions[i], b = positions[j], heat = Math.max(nodes[i].heat, nodes[j].heat);
       const depth = Math.max(0, 1 - Math.hypot(a.x - b.x, a.y - b.y) / (2 * step));
-      line(a, b, `rgba(${heat ? green : ink},${.09 + .18 * depth + .45 * heat})`);
-      if (heat > .35 && !reduced.matches) {
-        const f = (t * .85 + nodes[i].phase + j * .17) % 1;
-        dot({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }, 1.6, `rgba(${green},${heat})`);
+      line(a, b, `rgba(${heat ? green : ink},${.045 + .12 * depth + .24 * heat})`);
+      if (heat > .38 && (i + j) % 3 === 0 && !reduced.matches) {
+        const f = (t * .55 + nodes[i].phase + j * .17) % 1;
+        dot({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f }, 1.4, `rgba(${green},${heat * .8})`);
       }
     }
     nodes.forEach((n, i) => {
       const p = positions[i], h = n.heat;
       if (h > .1) {
-        const radius = 5 + 19 * h;
+        const radius = 4 + 12 * h;
         const halo = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-        halo.addColorStop(0, `rgba(${green},${.48 * h})`); halo.addColorStop(1, `rgba(${green},0)`);
+        halo.addColorStop(0, `rgba(${green},${.30 * h})`); halo.addColorStop(1, `rgba(${green},0)`);
         g.fillStyle = halo; g.fillRect(p.x - radius, p.y - radius, 2 * radius, 2 * radius);
-        if (pointer && h > .32) line(p, pointer, `rgba(${green},${.5 * h})`);
+        if (pointer && h > .35) line(p, pointer, `rgba(${green},${.27 * h})`);
       }
-      dot(p, 1.7 + (i % 3) * .42 + 2 * h, `rgba(${h ? green : ink},${.54 + .45 * h})`);
+      dot(p, 1.25 + (i % 3) * .3 + 1.4 * h, `rgba(${h ? green : ink},${.34 + .42 * h})`);
     });
-    if (pointer) dot(pointer, 2.6, `rgb(${green})`);
   }
 
   function tick(now: number) {
