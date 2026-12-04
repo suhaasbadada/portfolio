@@ -28,6 +28,9 @@ export class ProjectModalComponent implements OnDestroy {
       this.dialog.nativeElement.showModal();
     });
   }
+  onDialogClick(event: MouseEvent): void {
+    if (event.target === event.currentTarget) this.dismiss.emit();
+  }
   step(by: number): void {
     this.index = (this.index + by + this.project.pictures.length) % this.project.pictures.length;
   }

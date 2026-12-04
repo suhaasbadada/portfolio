@@ -5,15 +5,17 @@ import { Project } from './_models/Project';
   selector: 'app-project-title',
   standalone: true,
   template: `@if (repo === project.url) {
-      <a class="name" [href]="project.url" [attr.aria-label]="project.name + ' on GitHub'"
+      <a class="name" [href]="project.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="project.name + ' on GitHub'"
         >{{ project.name }} <img src="assets/brand/github.webp" alt="" width="20" height="20"
       /></a>
     } @else {
-      <a class="name" [href]="project.url">{{ project.name }}</a>
+      <a class="name" [href]="project.url" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>
       @if (repo) {
         <a
           class="repo"
           [href]="repo"
+          target="_blank"
+          rel="noopener noreferrer"
           [attr.aria-label]="project.name + ' on GitHub'"
           title="GitHub repository"
           ><img src="assets/brand/github.webp" alt="" width="20" height="20"

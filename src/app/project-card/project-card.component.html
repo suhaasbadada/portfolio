@@ -17,11 +17,11 @@
     <p>{{ project.summary }}</p>
   </div>
   <div class="row-actions">
-    <a [href]="project.url" [attr.aria-label]="linkLabel(project) + ': ' + project.name">{{
+    <a [href]="project.url" target="_blank" rel="noopener noreferrer" [attr.aria-label]="linkLabel(project) + ': ' + project.name">{{
       linkLabel(project)
     }}</a>
     @if (project.source) {
-      <a [href]="project.source" [attr.aria-label]="'Source code: ' + project.name">Source code</a>
+      <a [href]="project.source" target="_blank" rel="noopener noreferrer" [attr.aria-label]="'Source code: ' + project.name">Source code</a>
     }
   </div>
 </article>

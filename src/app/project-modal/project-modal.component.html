@@ -2,7 +2,7 @@
   #dialog
   aria-labelledby="detail-title"
   (cancel)="$event.preventDefault(); dismiss.emit()"
-  (click)="$event.target === dialog && dismiss.emit()"
+  (click)="onDialogClick($event)"
 >
   <div class="detail">
     <div class="top">
