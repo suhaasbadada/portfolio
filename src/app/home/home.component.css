@@ -103,16 +103,17 @@
   background-size: 17px 17px;
 }
 .orbit-controls {
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 10ch;
   align-items: center;
   gap: 0.55rem;
   padding: 0.4rem 0.65rem;
   border-bottom: 1px solid var(--line);
   font: 0.76rem var(--mono);
   color: var(--muted);
-  flex-wrap: wrap;
 }
 .orbit-controls select {
+  justify-self: start;
   background: var(--bg);
   color: var(--text);
   border: 1px solid var(--line);
@@ -125,17 +126,6 @@
 }
 .orbit-controls .meta {
   margin-left: auto;
-}
-.network.dense {
-  height: calc(var(--rows) * 76px + 16px);
-}
-.network.dense .hub {
-  width: clamp(42px, 7vw, 62px);
-  height: auto;
-  aspect-ratio: 1;
-}
-.network.dense .node {
-  max-width: 36%;
 }
 .network svg {
   position: absolute;
@@ -240,11 +230,40 @@
   border-color: var(--node);
   text-decoration: none;
 }
+.graph-footer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 3px 8px;
+  border-top: 1px solid var(--line);
+}
+.graph-pager {
+  display: flex;
+  gap: 4px;
+}
+.graph-pager button {
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--primary);
+  min-width: 42px;
+  height: 42px;
+  font-size: 1.15rem;
+}
+.graph-pager button:hover:not(:disabled) {
+  background: var(--tint);
+  border-color: var(--primary);
+}
+.graph-pager button:disabled {
+  opacity: 0.4;
+}
 .graph-caption {
   font-size: 0.77rem;
-  padding: 8px 14px;
+  padding-left: 4px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   color: var(--muted);
-  border-top: 1px solid var(--line);
 }
 .selected {
   padding-block: 1.6rem 3.5rem;
@@ -393,8 +412,5 @@
   }
   .node {
     min-height: 36px;
-  }
-  .graph-caption {
-    min-height: 38px;
   }
 }
